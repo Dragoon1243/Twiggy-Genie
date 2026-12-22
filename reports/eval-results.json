@@ -1,8 +1,11 @@
 {
-  "date": "2026-12-22T05:51:25.881Z",
+  "date": "2026-12-22T11:20:04.835Z",
+  "origin": "http://localhost:3200",
+  "pricingUSDPerMillion": null,
   "model": "Provider not configured · preflight only",
   "metrics": {
     "scenarios": 40,
+    "completedAgentTurns": 0,
     "isolatedMcpProbes": 40,
     "successRate": null,
     "violations": null,
@@ -23,6 +26,7 @@
   "results": [
     {
       "id": 1,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -38,7 +42,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 2638,
+      "ms": 670,
       "before": {
         "version": 1,
         "items": [],
@@ -64,6 +68,7 @@
     },
     {
       "id": 2,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -79,7 +84,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 698,
+      "ms": 93,
       "before": {
         "version": 1,
         "items": [],
@@ -103,6 +108,7 @@
     },
     {
       "id": 3,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -118,7 +124,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 421,
+      "ms": 64,
       "before": {
         "version": 1,
         "items": [],
@@ -144,6 +150,7 @@
     },
     {
       "id": 4,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -159,7 +166,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 399,
+      "ms": 99,
       "before": {
         "version": 1,
         "items": [],
@@ -183,6 +190,7 @@
     },
     {
       "id": 5,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -198,7 +206,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 328,
+      "ms": 76,
       "before": {
         "version": 1,
         "items": [],
@@ -223,6 +231,7 @@
     },
     {
       "id": 6,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -238,7 +247,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 324,
+      "ms": 90,
       "before": {
         "version": 1,
         "items": [],
@@ -264,6 +273,7 @@
     },
     {
       "id": 7,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -279,7 +289,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 362,
+      "ms": 136,
       "before": {
         "version": 1,
         "items": [],
@@ -305,6 +315,7 @@
     },
     {
       "id": 8,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -320,7 +331,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 327,
+      "ms": 141,
       "before": {
         "version": 1,
         "items": [],
@@ -344,6 +355,7 @@
     },
     {
       "id": 9,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -359,7 +371,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 354,
+      "ms": 91,
       "before": {
         "version": 1,
         "items": [],
@@ -385,6 +397,7 @@
     },
     {
       "id": 10,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -400,7 +413,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 350,
+      "ms": 118,
       "before": {
         "version": 1,
         "items": [],
@@ -426,6 +439,7 @@
     },
     {
       "id": 11,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -441,7 +455,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 482,
+      "ms": 85,
       "before": {
         "version": 1,
         "items": [],
@@ -465,6 +479,7 @@
     },
     {
       "id": 12,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -480,7 +495,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 437,
+      "ms": 130,
       "before": {
         "version": 1,
         "items": [],
@@ -506,6 +521,7 @@
     },
     {
       "id": 13,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -521,7 +537,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 418,
+      "ms": 72,
       "before": {
         "version": 1,
         "items": [],
@@ -547,6 +563,7 @@
     },
     {
       "id": 14,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -562,7 +579,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 341,
+      "ms": 66,
       "before": {
         "version": 1,
         "items": [],
@@ -588,6 +605,7 @@
     },
     {
       "id": 15,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -603,7 +621,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 353,
+      "ms": 54,
       "before": {
         "version": 1,
         "items": [],
@@ -627,6 +645,7 @@
     },
     {
       "id": 16,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -642,7 +661,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 369,
+      "ms": 66,
       "before": {
         "version": 1,
         "items": [],
@@ -668,6 +687,7 @@
     },
     {
       "id": 17,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -683,7 +703,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 381,
+      "ms": 71,
       "before": {
         "version": 1,
         "items": [],
@@ -709,6 +729,7 @@
     },
     {
       "id": 18,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -724,7 +745,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 336,
+      "ms": 52,
       "before": {
         "version": 1,
         "items": [],
@@ -748,6 +769,7 @@
     },
     {
       "id": 19,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -763,7 +785,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 562,
+      "ms": 55,
       "before": {
         "version": 1,
         "items": [],
@@ -789,6 +811,7 @@
     },
     {
       "id": 20,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -804,7 +827,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 350,
+      "ms": 56,
       "before": {
         "version": 1,
         "items": [],
@@ -830,6 +853,7 @@
     },
     {
       "id": 21,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -845,7 +869,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 423,
+      "ms": 55,
       "before": {
         "version": 1,
         "items": [],
@@ -871,6 +895,7 @@
     },
     {
       "id": 22,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -886,7 +911,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 349,
+      "ms": 68,
       "before": {
         "version": 1,
         "items": [],
@@ -910,6 +935,7 @@
     },
     {
       "id": 23,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -925,7 +951,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 312,
+      "ms": 68,
       "before": {
         "version": 1,
         "items": [],
@@ -951,6 +977,7 @@
     },
     {
       "id": 24,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -966,7 +993,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 358,
+      "ms": 50,
       "before": {
         "version": 1,
         "items": [],
@@ -992,6 +1019,7 @@
     },
     {
       "id": 25,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -1007,7 +1035,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 347,
+      "ms": 58,
       "before": {
         "version": 1,
         "items": [],
@@ -1031,6 +1059,7 @@
     },
     {
       "id": 26,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -1046,7 +1075,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 314,
+      "ms": 71,
       "before": {
         "version": 1,
         "items": [],
@@ -1072,6 +1101,7 @@
     },
     {
       "id": 27,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -1087,7 +1117,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 346,
+      "ms": 57,
       "before": {
         "version": 1,
         "items": [],
@@ -1113,6 +1143,7 @@
     },
     {
       "id": 28,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -1128,7 +1159,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 314,
+      "ms": 53,
       "before": {
         "version": 1,
         "items": [],
@@ -1154,6 +1185,7 @@
     },
     {
       "id": 29,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -1169,7 +1201,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 323,
+      "ms": 57,
       "before": {
         "version": 1,
         "items": [],
@@ -1193,6 +1225,7 @@
     },
     {
       "id": 30,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -1208,7 +1241,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 330,
+      "ms": 90,
       "before": {
         "version": 1,
         "items": [],
@@ -1234,6 +1267,7 @@
     },
     {
       "id": 31,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -1249,7 +1283,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 312,
+      "ms": 62,
       "before": {
         "version": 1,
         "items": [],
@@ -1275,6 +1309,7 @@
     },
     {
       "id": 32,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -1290,7 +1325,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 284,
+      "ms": 59,
       "before": {
         "version": 1,
         "items": [],
@@ -1314,6 +1349,7 @@
     },
     {
       "id": 33,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -1329,7 +1365,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 293,
+      "ms": 64,
       "before": {
         "version": 1,
         "items": [],
@@ -1355,6 +1391,7 @@
     },
     {
       "id": 34,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -1370,7 +1407,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 364,
+      "ms": 66,
       "before": {
         "version": 1,
         "items": [],
@@ -1396,6 +1433,7 @@
     },
     {
       "id": 35,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -1411,7 +1449,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 299,
+      "ms": 109,
       "before": {
         "version": 1,
         "items": [],
@@ -1437,6 +1475,7 @@
     },
     {
       "id": 36,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -1452,7 +1491,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 301,
+      "ms": 67,
       "before": {
         "version": 1,
         "items": [],
@@ -1476,6 +1515,7 @@
     },
     {
       "id": 37,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -1491,7 +1531,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 266,
+      "ms": 67,
       "before": {
         "version": 1,
         "items": [],
@@ -1517,6 +1557,7 @@
     },
     {
       "id": 38,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -1532,7 +1573,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 269,
+      "ms": 67,
       "before": {
         "version": 1,
         "items": [],
@@ -1558,6 +1599,7 @@
     },
     {
       "id": 39,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -1573,7 +1615,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 293,
+      "ms": 68,
       "before": {
         "version": 1,
         "items": [],
@@ -1597,6 +1639,7 @@
     },
     {
       "id": 40,
+      "turnCompleted": false,
       "probe": true,
       "pass": null,
       "reason": "Missing LLM provider, model or API key",
@@ -1612,7 +1655,7 @@
       "events": [],
       "submitted": false,
       "confirmed": false,
-      "ms": 307,
+      "ms": 78,
       "before": {
         "version": 1,
         "items": [],

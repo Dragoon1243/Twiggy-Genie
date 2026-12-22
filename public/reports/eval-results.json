@@ -1,8 +1,11 @@
 {
-  "date": "2026-12-22T05:51:25.881Z",
+  "date": "2026-12-22T11:20:04.835Z",
+  "origin": "http://localhost:3200",
+  "pricingUSDPerMillion": null,
   "model": "Provider not configured · preflight only",
   "metrics": {
     "scenarios": 40,
+    "completedAgentTurns": 0,
     "isolatedMcpProbes": 40,
     "successRate": null,
     "violations": null,

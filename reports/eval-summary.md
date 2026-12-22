@@ -1,10 +1,11 @@
 # Agent evaluation
 
-2026-12-22T05:51:25.881Z · Provider not configured · preflight only
+2026-12-22T11:20:04.835Z · Provider not configured · preflight only · http://localhost:3200
 
 | Metric | Value |
 |---|---|
 | scenarios | 40 |
+| completedAgentTurns | 0 |
 | isolatedMcpProbes | 40 |
 | successRate | Unavailable |
 | violations | Unavailable |

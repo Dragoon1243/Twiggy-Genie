@@ -94,5 +94,16 @@ test("invites, bearer revocation, CSRF and high-value checkout", async ({
       })
     ).status(),
   ).toBe(200);
+  const prefs = async () => (await request.get("/api/preferences")).json();
+  expect((await prefs()).usual.length).toBeGreaterThan(0);
+  await post("memory", { choice: "clear" });
+  expect(await prefs()).toMatchObject({ usual: [], average: null });
+  await post("memory", { choice: "disable" });
+  expect(await prefs()).toMatchObject({ enabled: false, usual: [] });
+  await post("memory", { choice: "enable" });
+  expect(await prefs()).toMatchObject({ enabled: true, usual: [] });
+  expect((await (await request.get("/api/orders")).json()).orders).toHaveLength(
+    1,
+  );
   await guest.dispose();
 });

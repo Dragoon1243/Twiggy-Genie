@@ -18,7 +18,12 @@ import { ambiguous, permissions, restrictions } from "./intent";
 import { tighten, commerce } from "./commerce";
 import { constraints } from "./types";
 import { cartSchema, type Option } from "./policy";
-import { enforceSelection, namedKitchen, explicitQuantity } from "./request";
+import {
+  enforceSelection,
+  namedKitchen,
+  explicitQuantity,
+  portionDish,
+} from "./request";
 import { preferences } from "./spec";
 
 export type Packet = {
@@ -140,21 +145,11 @@ export async function runAgent(
   const more = constraints.parse(restrictions(text));
   if (Object.keys(more).length) await tighten(uid, more);
   const cart = cartSchema.parse(await commerce(uid, "view_cart", {}));
-  if (
-    ambiguous(
-      text,
-      !!cart.items.length ||
-        previous.some((e) => e.data.ok && e.data.name === "search_restaurants"),
-    )
-  ) {
-    say(
-      /isko/i.test(text)
-        ? "Kaunsi dish do karun?"
-        : "Which dish or cuisine would you like?",
-    );
-    await finish();
-    return;
-  }
+  const clarify = ambiguous(
+    text,
+    !!cart.items.length ||
+      previous.some((e) => e.data.ok && e.data.name === "search_restaurants"),
+  );
   const prefs = preferences.parse(
     await commerce(uid, "get_user_preferences", {}),
   );
@@ -177,7 +172,8 @@ export async function runAgent(
     ];
     let edits = 0,
       calls = 0;
-    for (const spec of (await remote.listTools()).tools) {
+    const listed = await remote.listTools();
+    for (const spec of clarify ? [] : listed.tools) {
       const name = spec.name;
       tools[name] = dynamicTool({
         description: spec.description,
@@ -188,6 +184,8 @@ export async function runAgent(
           const args = input as Record<string, unknown>;
           if (name === "search_restaurants" || name === "get_menu") {
             args.limit = 5;
+            const dish = portionDish(text);
+            if (dish && name === "search_restaurants") args.query = dish;
             const named = namedKitchen(text);
             if (named) args.restaurant_name = named;
             const qty = explicitQuantity(text);
@@ -236,8 +234,14 @@ export async function runAgent(
     const context = safe({ cart, prefs, recent: previous.map((e) => e.data) });
     const result = streamText({
       model,
-      tools,
-      system,
+      tools: clarify ? undefined : tools,
+      system: clarify
+        ? system +
+          " A necessary detail is missing. Ask one short question about which dish or cuisine they mean. Do not claim any action."
+        : portionDish(text)
+          ? system +
+            " The user requested a named dish for a specific number of portions. Search, add that exact dish and preview if eligible. If unavailable ask before substituting."
+          : system,
       stopWhen: isStepCount(7),
       maxRetries: 1,
       maxOutputTokens: 900,
@@ -257,12 +261,21 @@ export async function runAgent(
     });
     for await (const part of result.fullStream) {
       if (part.type === "text-delta") say(part.text);
-      if (part.type === "error" || part.type === "abort")
+      if (part.type === "error" || part.type === "abort") {
+        const status =
+          part.type === "error"
+            ? (part.error as { statusCode?: number })?.statusCode
+            : undefined;
         throw new Fault(
-          "MODEL",
+          part.type === "abort"
+            ? "MODEL_TIMEOUT"
+            : Number.isInteger(status)
+              ? "MODEL_HTTP_" + status
+              : "MODEL",
           "Model request failed or timed out. Check the cart before retrying.",
           502,
         );
+      }
     }
     const usage = await result.totalUsage;
     emit({ usage: { input: usage.inputTokens, output: usage.outputTokens } });

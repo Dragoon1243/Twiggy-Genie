@@ -12,6 +12,21 @@ export function explicitQuantity(message: string) {
         .split(" ")
         .indexOf(m[1]);
 }
+// A terse menu request can specify portions without using an order verb.
+// Exclude questions, browsing prompts and generic meal descriptions.
+export function portionDish(message: string) {
+  const text = message.trim().toLowerCase();
+  if (
+    /\b(show|suggest|find|recommend|compare|how|what|which|can|could|would|do|not|no|don't|please show|something|food|meal|lunch|dinner|breakfast|ideas|options|order|add|remove|delete|ignore|instead|price|cost|under|budget|allergy|allergic|never|without|help)\b/.test(
+      text,
+    )
+  )
+    return;
+  const phrase = text.match(
+    /^([a-z][a-z' -]{1,60}?)\s+for\s+(?:[1-9]\d?|one|two|three|four|five|six|seven|eight|nine|ten)(?:\s+please)?[.!]*$/,
+  )?.[1];
+  return phrase && explicitQuantity(text) ? normal(phrase) : undefined;
+}
 export function namedKitchen(message: string) {
   return message.match(/\bfrom\s+([a-z][a-z '-]*?\s+\d{1,3})\b/i)?.[1];
 }
@@ -19,7 +34,7 @@ export function enforceSelection(
   message: string,
   args: Record<string, unknown>,
   options: Option[],
-  cart: Cart,
+  cart: Pick<Cart, "items">,
 ) {
   const id = args.replace_with ?? args.dish_id;
   const option =
@@ -28,6 +43,12 @@ export function enforceSelection(
     option,
     "SELECTION",
     "Look up the dish and confirm its eligibility first.",
+  );
+  const dish = portionDish(message);
+  check(
+    !dish || (" " + normal(option.name) + " ").includes(" " + dish + " "),
+    "SELECTION",
+    "Ask before making a substitution for the requested dish.",
   );
   const named = namedKitchen(message);
   check(

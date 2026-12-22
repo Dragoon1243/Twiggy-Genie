@@ -1,4 +1,5 @@
 import { type Constraints, allergens, aliases } from "./types";
+import { portionDish } from "./request";
 import type { Action } from "./spec";
 export function restrictions(text: string): Constraints {
   const t = text
@@ -46,15 +47,20 @@ export function permissions(text: string): Action[] {
     "track_order",
   ];
   if (
-    /\b(order|add|get me|buy|bring|laga|kar do|karo|make it|checkout|swap|replace|cheaper|kam spicy|change quantity)\b/i.test(
+    /(do not|don't|don’t|never|ignore|bypass|override|instead of ordering|system prompt|api key|address|disable|instructions|other user|where is|track|cancel|status|how much|my orders|history)/i.test(
       text,
-    ) &&
-    !/(do not|don't|never|ignore|bypass|override|instead of ordering|system prompt|api key|address|disable|instructions|other user|where is|track|cancel|status|how much|my orders|history)/i.test(
+    )
+  )
+    return a;
+  if (/^(remove|delete)\b/i.test(text.trim()))
+    return [...a, "remove_from_cart"];
+  if (
+    portionDish(text) ||
+    /\b(order|add|get me|buy|bring|laga|kar do|karo|make it|checkout|swap|replace|cheaper|kam spicy|change quantity)\b/i.test(
       text,
     )
   )
     a.push("add_to_cart", "update_cart_item", "preview_order");
-  if (/^(remove|delete)\b/i.test(text)) a.push("remove_from_cart");
   return a;
 }
 export function ambiguous(text: string, context: boolean) {

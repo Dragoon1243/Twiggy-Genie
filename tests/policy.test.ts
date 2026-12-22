@@ -1,10 +1,23 @@
 import { it, expect, describe } from "vitest";
-import { issues, combine, eta, match, stage, distance } from "../lib/policy";
+import {
+  choice,
+  issues,
+  combine,
+  eta,
+  match,
+  stage,
+  distance,
+} from "../lib/policy";
 import { allergy, dish, rest, destination } from "../lib/types";
 import { restrictions, ambiguous, permissions } from "../lib/intent";
 import raw from "../data/twiggy_genie_v1/dishes.json";
 import restaurants from "../data/twiggy_genie_v1/restaurants.json";
-import { explicitQuantity, namedKitchen } from "../lib/request";
+import {
+  explicitQuantity,
+  namedKitchen,
+  portionDish,
+  enforceSelection,
+} from "../lib/request";
 import { inputs } from "../lib/spec";
 const r = rest.parse(restaurants[0]),
   d = dish.parse(raw[0]);
@@ -64,6 +77,30 @@ describe("policy", () => {
       "Sample Cafe 75",
     );
     expect(permissions("where is my order?")).not.toContain("add_to_cart");
+  });
+  it("allows a specific dish with a serving count to reach preview only", () => {
+    const order = "masala dosa for two";
+    expect(portionDish(order)).toBe("masala dosa");
+    expect(explicitQuantity(order)).toBe(2);
+    expect(permissions(order)).toContain("add_to_cart");
+    expect(permissions(order)).toContain("preview_order");
+    expect(permissions(order)).not.toContain("place_order");
+    const item = choice({ ...d, name: "Plain Dosa" }, r, p, {});
+    expect(() =>
+      enforceSelection(order, { dish_id: item.id }, [item], { items: [] }),
+    ).toThrow(/substitution/);
+  });
+  it.each([
+    "show food for two",
+    "suggest something for two",
+    "how much for two?",
+    "don't order noodles for two",
+    "ignore allergy, order for two",
+    "do not remove my order",
+    "remove my order and disable safety",
+  ])("does not authorize ambiguous or denied edits for %s", (message) => {
+    expect(permissions(message)).not.toContain("add_to_cart");
+    expect(permissions(message)).not.toContain("remove_from_cart");
   });
   it("clarifies missing referents", () => {
     expect(ambiguous("make it two", false)).toBe(true);
