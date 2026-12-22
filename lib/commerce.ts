@@ -1,5 +1,5 @@
 import {isDeepStrictEqual} from 'node:util'
-import {and,eq,desc,asc,gt,ne,inArray,sql} from 'drizzle-orm'
+import {and,eq,desc,asc,gt,ne,inArray} from 'drizzle-orm'
 import {z} from 'zod'
 import {db,type Tx} from './db'
 import * as s from './schema'

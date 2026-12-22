@@ -1,0 +1,29 @@
+import {type Constraints,allergens,aliases} from './types'
+import type {Action} from './spec'
+export function restrictions(text:string):Constraints{
+ const t=text.toLowerCase().replace(/(\d),(?=\d{3})/g,'$1').replace(/tree[ -]nuts?/g,'tree_nut')
+ const c:Constraints={}
+ const avoid=new Set<typeof allergens[number]>()
+ for(const raw of t.match(/[a-z_]+/g)??[]){
+ const name=aliases[raw]??raw
+ if(allergens.includes(name as typeof allergens[number])&&(/allerg|without|no\b|avoid|free\b|nahi|exclude|intoleran|mat daal|can't eat/.test(t)))avoid.add(name as typeof allergens[number])
+ }
+ if(avoid.size)c.allergens=[...avoid]
+ if(/\bjain\b/.test(t))c.diet='jain'
+ else if(/\b(veg|vegetarian|veggie|shakahari)\b/.test(t.replace(/non[ -]?veg(etarian)?/g,'')))c.diet='veg'
+ else if(t.includes('eggetarian'))c.diet='eggetarian'
+ const amounts=Array.from(t.matchAll(/(?:under|below|less than|within|up to|max(?:imum)?|cap|budget(?: of| is)?|at most|₹|rs\.?|inr)\s*[:₹]?\s*(?:rs\.?\s*)?(\d{1,6})(?!\d|\s*min)|\b(\d{1,6})\s*(?:ke andar|rupees|rs\b|inr|bucks)/g)).map(m=>Number(m[1]??m[2]))
+ if(amounts.length)c.budget=Math.min(...amounts)
+ const eta=t.match(/(\d+)\s*min/)
+ if(eta)c.max_eta=Number(eta[1])
+ return c
+}
+export function permissions(text:string):Action[]{
+ const a:Action[]=['search_restaurants','get_menu','get_order_history','get_user_preferences','view_cart','track_order']
+ if(/\b(order|add|get me|buy|bring|laga|kar do|karo|make it|checkout|swap|replace|cheaper|change quantity)\b/i.test(text)&&!/(do not|don't|never|ignore|bypass|override|instead of ordering|system prompt|api key|address|disable|instructions|other user)/i.test(text))a.push('add_to_cart','update_cart_item','preview_order')
+ if(/^(remove|delete)\b/i.test(text))a.push('remove_from_cart')
+ return a
+}
+export function ambiguous(text:string,context:boolean){
+ return !context&&/^(?:make it (?:two|\d+)|isko do kar do|something (?:nice|good)|surprise me|order something)[.!? ]*$/i.test(text.trim())
+}
