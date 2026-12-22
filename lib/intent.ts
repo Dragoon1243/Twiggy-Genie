@@ -63,6 +63,19 @@ export function permissions(text: string): Action[] {
     a.push("add_to_cart", "update_cart_item", "preview_order");
   return a;
 }
+// A request to prepare a meal differs from a request to browse or edit.
+export function wantsCheckout(text: string) {
+  return (
+    permissions(text).includes("preview_order") &&
+    !!(
+      portionDish(text) ||
+      /\b(order|get me|bring me|buy|checkout|order karo)\b/i.test(text)
+    ) &&
+    !/\b(suggest|recommendations|show|compare|price|options|might|should I|can I|help me decide)\b/i.test(
+      text,
+    )
+  );
+}
 export function ambiguous(text: string, context: boolean) {
   return (
     !context &&

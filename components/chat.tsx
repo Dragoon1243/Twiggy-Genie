@@ -249,7 +249,32 @@ export function Chat({
                       )}
                   </div>
                 ))}
-                <p>{m.content}</p>
+                <p>
+                  {m.role === "assistant"
+                    ? m.content
+                        .split(/(\*\*[^*\n]+\*\*)/g)
+                        .map((part, index) =>
+                          part.startsWith("**") &&
+                          part.endsWith("**") &&
+                          part.length > 4 ? (
+                            <strong key={index}>{part.slice(2, -2)}</strong>
+                          ) : (
+                            part
+                          ),
+                        )
+                    : m.content}
+                </p>
+                {m.role === "assistant" &&
+                  m.events?.some(
+                    (e) =>
+                      e.ok &&
+                      ["search_restaurants", "get_menu"].includes(e.name),
+                  ) && (
+                    <small>
+                      Matches use listed allergens only. Cross-contact is
+                      unknown.
+                    </small>
+                  )}
                 {m.role === "assistant" && m.content && (
                   <button
                     aria-label="Read aloud"

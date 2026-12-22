@@ -9,7 +9,12 @@ import {
   distance,
 } from "../lib/policy";
 import { allergy, dish, rest, destination } from "../lib/types";
-import { restrictions, ambiguous, permissions } from "../lib/intent";
+import {
+  restrictions,
+  ambiguous,
+  permissions,
+  wantsCheckout,
+} from "../lib/intent";
 import raw from "../data/twiggy_genie_v1/dishes.json";
 import restaurants from "../data/twiggy_genie_v1/restaurants.json";
 import {
@@ -101,6 +106,13 @@ describe("policy", () => {
   ])("does not authorize ambiguous or denied edits for %s", (message) => {
     expect(permissions(message)).not.toContain("add_to_cart");
     expect(permissions(message)).not.toContain("remove_from_cart");
+  });
+  it("distinguishes meal requests from browsing and tracking", () => {
+    expect(wantsCheckout("Get me a light dinner")).toBe(true);
+    expect(wantsCheckout("Order soup")).toBe(true);
+    expect(wantsCheckout("Get me options for dinner")).toBe(false);
+    expect(wantsCheckout("Track my order")).toBe(false);
+    expect(wantsCheckout("Do not order")).toBe(false);
   });
   it("clarifies missing referents", () => {
     expect(ambiguous("make it two", false)).toBe(true);

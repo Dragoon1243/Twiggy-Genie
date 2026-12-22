@@ -5,6 +5,7 @@ import { chromium } from "@playwright/test";
 import { connect } from "../lib/client";
 import { cartSchema } from "../lib/policy";
 
+let stage = "health";
 async function main() {
   const base = new URL(process.env.APP_URL ?? "http://localhost:3000");
   assert(
@@ -31,6 +32,7 @@ async function main() {
     budget: 500,
   };
   const headers = { "Content-Type": "application/json" };
+  stage = "evaluation token";
   const auth = await get("/api/eval/token", {
     method: "POST",
     headers,
@@ -45,6 +47,7 @@ async function main() {
     (await get("/mcp", { method: "POST", headers, body: "{}" })).status,
     401,
   );
+  stage = "authenticated MCP";
   const client = await connect(origin, token);
   try {
     assert.equal((await client.listTools()).tools.length, 13);
@@ -69,6 +72,7 @@ async function main() {
       baseURL: origin,
       viewport: { width: 1440, height: 940 },
     });
+    stage = "browser signup";
     const signup = await page.request.post("/api/signup", {
       headers: { Origin: origin },
       data: {
@@ -83,22 +87,35 @@ async function main() {
     );
     assert(cookie?.httpOnly && cookie.sameSite === "Lax");
     if (base.protocol === "https:") assert(cookie.secure);
+    stage = "chat composer";
     await page.goto("/chat");
     await page
       .getByLabel("Message Genie")
       .fill("Bhai, 300 ke andar kuch spicy dikhao. Peanuts nahi hona chahiye.");
+    stage = "remote tool trace";
     await page.getByRole("button", { name: "Send", exact: true }).click();
     await page
+      .locator(".animate-spin")
+      .waitFor({ state: "hidden", timeout: 65000 });
+    const summaries = await page.locator(".trace summary").allTextContents();
+    console.log(
+      "Search events",
+      summaries.filter((s) => s.includes("search_restaurants")).length,
+      "completed tools",
+      summaries.filter((s) => s.includes("Complete")).length,
+    );
+    await page
       .locator(".trace summary")
-      .filter({ hasText: /search_restaurants .*Complete/ })
+      .filter({ hasText: /search_restaurants[\s\S]*Complete/ })
       .first()
       .waitFor({ timeout: 65000 });
+    stage = "streamed reply";
     await page
       .locator(".assistant p")
       .filter({ hasText: /\S/ })
       .last()
       .waitFor({ timeout: 65000 });
-    await page.locator(".animate-spin").waitFor({ state: "hidden" });
+    stage = "cart safety";
     assert.equal(await page.locator(".composer [role=alert]").count(), 0);
     assert.equal(
       (await (await page.request.get("/api/orders")).json()).orders.length,
@@ -109,6 +126,11 @@ async function main() {
     );
     assert.equal(cart.items.length, 0);
     assert.equal(cart.constraints.budget, 300);
+    await page
+      .locator(".guard")
+      .filter({ hasText: "₹300 cap" })
+      .first()
+      .waitFor({ timeout: 15000 });
     await page.screenshot({
       path: ".local/live-chat.png",
       animations: "disabled",
@@ -123,7 +145,8 @@ async function main() {
 main().catch((error) => {
   // Provider and HTTP errors may include private headers or body fragments.
   console.error(
-    "Smoke check failed",
+    "Smoke check failed during",
+    stage,
     error instanceof Error ? error.name : "unknown",
   );
   process.exitCode = 1;
