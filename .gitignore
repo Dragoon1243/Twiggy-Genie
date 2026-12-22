@@ -1,0 +1,15 @@
+.bootstrap/
+node_modules/
+.next/
+.env*
+!.env.example
+.vercel/
+coverage/
+test-results/
+playwright-report/
+.local/
+*.log
+*.tsbuildinfo
+next-env.d.ts
+*.pem
+*.key

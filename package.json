@@ -1,0 +1,63 @@
+{
+  "name": "twiggy-genie",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint app lib tests scripts components",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "eval": "tsx scripts/eval.ts",
+    "migrate": "tsx scripts/data.ts migrate",
+    "seed": "tsx scripts/data.ts seed",
+    "contract": "tsx scripts/contract.ts",
+    "local": "tsx scripts/local.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "4",
+    "@ai-sdk/groq": "latest",
+    "@ai-sdk/openai-compatible": "latest",
+    "@fontsource-variable/dm-sans": "latest",
+    "@fontsource-variable/fraunces": "latest",
+    "@modelcontextprotocol/sdk": "1",
+    "@radix-ui/react-dialog": "latest",
+    "@radix-ui/react-slot": "latest",
+    "ai": "7",
+    "class-variance-authority": "latest",
+    "clsx": "latest",
+    "dotenv": "17",
+    "drizzle-orm": "latest",
+    "lucide-react": "latest",
+    "motion": "12",
+    "next": "16",
+    "pg": "8",
+    "react": "19",
+    "react-dom": "19",
+    "tailwind-merge": "latest",
+    "zod": "4"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/inspector": "latest",
+    "@playwright/test": "latest",
+    "@tailwindcss/postcss": "4",
+    "@types/node": "24",
+    "@types/pg": "8",
+    "@types/react": "19",
+    "@types/react-dom": "19",
+    "drizzle-kit": "^0.31.11",
+    "embedded-postgres": "latest",
+    "eslint": "9",
+    "eslint-config-next": "16",
+    "prettier": "3",
+    "tailwindcss": "4",
+    "tsx": "4",
+    "typescript": "5",
+    "vitest": "4"
+  }
+}
