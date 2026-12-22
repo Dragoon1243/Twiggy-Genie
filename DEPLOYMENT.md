@@ -17,13 +17,15 @@ npm test
 npm run build
 ```
 
+The 22 December 2026 release check verified the Neon pooler over TLS 1.3. A direct migration created 19 public tables. Two consecutive seed runs and an independent SQL count confirmed 120 kitchens, 111 open, 3,000 dishes and zero broken restaurant references. The production [function region](vercel.json) is [Singapore](https://vercel.com/docs/regions), matching the database region.
+
 The second seed must again show 120 restaurants, 111 open and 3,000 dishes. Migrations are versioned under drizzle. For future schema changes run `npx drizzle-kit generate`, review the SQL and migrate separately. Do not run seed or schema changes in a public route or as part of every request.
 
 ## Publish
 
-The user confirmed assessment unlock. Before the initial push check `git status`, `git ls-files` and the reports for secrets and personal information. With an authenticated GitHub CLI and an unused repository name, use `gh repo create Twiggy-Genie --public --source=. --remote=origin --push`. Use the existing origin on subsequent releases. The GitHub Actions workflow uses its own PostgreSQL service and never needs provider credentials.
+[The public repository](https://github.com/Dragoon1243/Twiggy-Genie) was published after the assessment unlocked. Use its existing origin for releases. Review `git status`, `git ls-files` and the reports for secrets or personal information before pushing. The GitHub Actions workflow uses its own PostgreSQL service and never needs provider credentials.
 
-Import the repository into Vercel as a Next.js project at its root with Node 24, npm ci and npm run build. Set DATABASE_URL, SESSION_SECRET, LLM_PROVIDER, LLM_MODEL, LLM_API_KEY and APP_URL in the production scope. APP_URL must be the final HTTPS origin, without a path. Use independent staging settings. Never prefix secrets with NEXT_PUBLIC_. The project uses Node functions for pg, MCP and the streaming agent. Chat and SSE have a 60-second function budget. Check the target account's [function limits](https://vercel.com/docs/functions/limitations).
+The existing Vercel project is `twiggy-genie` with the production domain `twiggy-genie-plum.vercel.app`. Use `vercel link --project twiggy-genie` from a clean checkout and verify the linked project before running `vercel deploy --prod`. It uses Next.js at the repository root with Node 24 and npm ci. Set DATABASE_URL, SESSION_SECRET, LLM_PROVIDER, LLM_MODEL, LLM_API_KEY and APP_URL in the production scope. APP_URL must be the final HTTPS origin, without a path. Use independent staging settings. Never prefix secrets with NEXT_PUBLIC_. The project uses Node functions for pg, MCP and the streaming agent. Chat and SSE have a 60-second function budget. Check the target account's [function limits](https://vercel.com/docs/functions/limitations).
 
 Use a public production domain for automated evaluation. Ensure its deployment protection permits anonymous requests to /api/eval/token, /mcp and /api/health. Application authentication still protects tools and user data. The agent also needs to reach its own MCP endpoint without an interstitial. Do not send Vercel login cookies to an evaluator.
 

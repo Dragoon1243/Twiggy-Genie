@@ -4,8 +4,8 @@ The original request identifies 100 mandatory and 30 bonus points. Neither the s
 
 | Requirement | Implementation | Evidence and remaining gate |
 |---|---|---|
-| 1. Single Next stack and locked dependencies | [Manifest](package.json), [lockfile](package-lock.json), [Next config](next.config.ts) | Local production build and typecheck passed. [CI](.github/workflows/ci.yml) has not run on GitHub. |
-| 2. Supplied IDs, referential integrity and repeatable seed | [Seed](scripts/data.ts), [types](lib/types.ts), [migration](drizzle/0000_initial.sql) | Two local runs verified 120 restaurants, 111 open and 3,000 dishes. [All menus](reports/catalogue-check.json) matched over MCP. Hosted verification pending. |
+| 1. Single Next stack and locked dependencies | [Manifest](package.json), [lockfile](package-lock.json), [Next config](next.config.ts) | Local production build and typecheck passed. [Linux CI run](https://github.com/Dragoon1243/Twiggy-Genie/actions/runs/51060004725) passed on Node 24 with PostgreSQL 17. |
+| 2. Supplied IDs, referential integrity and repeatable seed | [Seed](scripts/data.ts), [types](lib/types.ts), [migration](drizzle/0000_initial.sql) | [Two Neon seed runs](DEPLOYMENT.md) and SQL verification confirmed 120 restaurants, 111 open and 3,000 dishes, with zero broken references. [All menus](reports/catalogue-check.json) matched locally over MCP. |
 | 3. Landing, auth, chat, Explore, menu, cart, orders, settings | [Workspace](components/workspace.tsx), [store](components/store.tsx), [styles](app/style.css) | [Desktop and phone journey](tests/browser/journey.spec.ts), [screenshots](docs) |
 | 4. Accounts, database and per-user tokens | [Auth](lib/auth.ts), [schema](lib/schema.ts), [API](app/api/%5B...path%5D/route.ts) | [Access tests](tests/browser/access.spec.ts), [token and isolation checks](scripts/contract.ts) |
 | 5. REST, search, ETA, cart and durable simulator | [Commerce](lib/commerce.ts), [policy](lib/policy.ts), [SSE](app/api/stream/route.ts) | [Policy](tests/policy.test.ts), [database](tests/database.test.ts), [journey](tests/browser/journey.spec.ts). [Polling recovery](tests/browser/resilience.spec.ts) passed on both local layouts. |
@@ -20,5 +20,5 @@ The original request identifies 100 mandatory and 30 bonus points. Neither the s
 | 13. Evaluation, cost and dashboard | [Runner](scripts/eval.ts), [summary](reports/eval-summary.md), [dashboard](components/workspace.tsx) | 40 isolated preflights. Live measurements pending. |
 | 14. Automated verification | [Tests](tests), [contract](scripts/contract.ts), [workflow](.github/workflows/ci.yml) | 34 local Vitest cases and eight Playwright project runs passed. Deployed smoke tests pending. |
 | 15. Documentation and demonstration | [README](README.md), [walkthrough](WALKTHROUGH.md), [architecture](ARCHITECTURE.md), [security](SECURITY.md) | [Evaluation](EVALUATION.md) documents local test boundaries and evidence. |
-| 16. Public repository and Vercel | [Deployment guide](DEPLOYMENT.md), [CI workflow](.github/workflows/ci.yml) | No public URLs verified. |
+| 16. Public repository and Vercel | [Deployment guide](DEPLOYMENT.md), [CI workflow](.github/workflows/ci.yml) | [Public source](https://github.com/Dragoon1243/Twiggy-Genie) verified. Hosted deployment pending. |
 | 17. Checkpoints and handoff | [Project status](PROJECT_STATUS.md) | Local Git history and screenshots available. |

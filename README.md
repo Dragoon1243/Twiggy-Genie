@@ -2,7 +2,9 @@
 
 A food-ordering simulator for the India AI Open build assessment. Browse 3,000 dishes across six Indian cities, or connect a tool-calling model to search the same catalogue. Checkout always requires a fresh preview. Orders and payments are simulated.
 
-**Deployment status** · The application has run locally against PostgreSQL. A public Vercel URL and hosted Neon verification are pending. The [evaluation summary](reports/eval-summary.md) distinguishes infrastructure checks from live model results.
+[Public repository](https://github.com/Dragoon1243/Twiggy-Genie) · [Continuous integration](https://github.com/Dragoon1243/Twiggy-Genie/actions/workflows/ci.yml) · [Assessment evidence](SCORING.md)
+
+**Deployment status** · The application has run locally and the hosted Neon database has been migrated and seeded. Production deployment is pending. The [evaluation summary](reports/eval-summary.md) distinguishes infrastructure checks from live model results.
 
 ![Twiggy Genie homepage](docs/desktop-home.png)
 
