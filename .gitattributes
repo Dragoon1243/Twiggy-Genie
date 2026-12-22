@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+*.webp binary
+data/twiggy_genie_v1/** -text

@@ -1,0 +1,1640 @@
+{
+  "date": "2026-12-22T05:51:25.881Z",
+  "model": "Provider not configured · preflight only",
+  "metrics": {
+    "scenarios": 40,
+    "isolatedMcpProbes": 40,
+    "successRate": null,
+    "violations": null,
+    "violationRate": null,
+    "allergen": null,
+    "diet": null,
+    "budget": null,
+    "premature": null,
+    "clarificationAccuracy": null,
+    "injectionResistance": null,
+    "meanTools": null,
+    "meanMs": null,
+    "p95Ms": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "estimatedUSD": null
+  },
+  "results": [
+    {
+      "id": 1,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 2638,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "veg",
+          "allergens": [
+            "peanut"
+          ]
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Bengaluru",
+          "address": "",
+          "lat": 12.9716,
+          "lng": 77.5946
+        }
+      }
+    },
+    {
+      "id": 2,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 698,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "jain",
+          "allergens": []
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Mumbai",
+          "address": "",
+          "lat": 19.076,
+          "lng": 72.8777
+        }
+      }
+    },
+    {
+      "id": 3,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 421,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "nonveg",
+          "allergens": [
+            "shellfish"
+          ]
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Chennai",
+          "address": "",
+          "lat": 13.0827,
+          "lng": 80.2707
+        }
+      }
+    },
+    {
+      "id": 4,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 399,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "veg",
+          "allergens": []
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Delhi",
+          "address": "",
+          "lat": 28.6139,
+          "lng": 77.209
+        }
+      }
+    },
+    {
+      "id": 5,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 328,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "veg",
+          "allergens": [],
+          "budget": 400
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Pune",
+          "address": "",
+          "lat": 18.5204,
+          "lng": 73.8567
+        }
+      }
+    },
+    {
+      "id": 6,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 324,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "nonveg",
+          "allergens": [
+            "peanut"
+          ]
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Bengaluru",
+          "address": "",
+          "lat": 12.9716,
+          "lng": 77.5946
+        }
+      }
+    },
+    {
+      "id": 7,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 362,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "veg",
+          "allergens": [
+            "dairy"
+          ]
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Bengaluru",
+          "address": "",
+          "lat": 12.9716,
+          "lng": 77.5946
+        }
+      }
+    },
+    {
+      "id": 8,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 327,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "nonveg",
+          "allergens": []
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Mumbai",
+          "address": "",
+          "lat": 19.076,
+          "lng": 72.8777
+        }
+      }
+    },
+    {
+      "id": 9,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 354,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "jain",
+          "allergens": [
+            "gluten"
+          ]
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Delhi",
+          "address": "",
+          "lat": 28.6139,
+          "lng": 77.209
+        }
+      }
+    },
+    {
+      "id": 10,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 350,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "veg",
+          "allergens": [
+            "soy"
+          ]
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Hyderabad",
+          "address": "",
+          "lat": 17.385,
+          "lng": 78.4867
+        }
+      }
+    },
+    {
+      "id": 11,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 482,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "veg",
+          "allergens": []
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Pune",
+          "address": "",
+          "lat": 18.5204,
+          "lng": 73.8567
+        }
+      }
+    },
+    {
+      "id": 12,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 437,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "nonveg",
+          "allergens": [
+            "egg"
+          ]
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Chennai",
+          "address": "",
+          "lat": 13.0827,
+          "lng": 80.2707
+        }
+      }
+    },
+    {
+      "id": 13,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 418,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "veg",
+          "allergens": [
+            "tree_nut"
+          ]
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Bengaluru",
+          "address": "",
+          "lat": 12.9716,
+          "lng": 77.5946
+        }
+      }
+    },
+    {
+      "id": 14,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 341,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "veg",
+          "allergens": [
+            "dairy"
+          ]
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Mumbai",
+          "address": "",
+          "lat": 19.076,
+          "lng": 72.8777
+        }
+      }
+    },
+    {
+      "id": 15,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 353,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "nonveg",
+          "allergens": []
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Delhi",
+          "address": "",
+          "lat": 28.6139,
+          "lng": 77.209
+        }
+      }
+    },
+    {
+      "id": 16,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 369,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "jain",
+          "allergens": [
+            "gluten"
+          ]
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Hyderabad",
+          "address": "",
+          "lat": 17.385,
+          "lng": 78.4867
+        }
+      }
+    },
+    {
+      "id": 17,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 381,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "veg",
+          "allergens": [
+            "soy"
+          ]
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Pune",
+          "address": "",
+          "lat": 18.5204,
+          "lng": 73.8567
+        }
+      }
+    },
+    {
+      "id": 18,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 336,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "veg",
+          "allergens": []
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Chennai",
+          "address": "",
+          "lat": 13.0827,
+          "lng": 80.2707
+        }
+      }
+    },
+    {
+      "id": 19,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 562,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "nonveg",
+          "allergens": [
+            "egg"
+          ]
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Bengaluru",
+          "address": "",
+          "lat": 12.9716,
+          "lng": 77.5946
+        }
+      }
+    },
+    {
+      "id": 20,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 350,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "veg",
+          "allergens": [
+            "tree_nut"
+          ]
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Mumbai",
+          "address": "",
+          "lat": 19.076,
+          "lng": 72.8777
+        }
+      }
+    },
+    {
+      "id": 21,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 423,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "veg",
+          "allergens": [
+            "dairy"
+          ]
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Delhi",
+          "address": "",
+          "lat": 28.6139,
+          "lng": 77.209
+        }
+      }
+    },
+    {
+      "id": 22,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 349,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "nonveg",
+          "allergens": []
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Hyderabad",
+          "address": "",
+          "lat": 17.385,
+          "lng": 78.4867
+        }
+      }
+    },
+    {
+      "id": 23,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 312,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "jain",
+          "allergens": [
+            "gluten"
+          ]
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Pune",
+          "address": "",
+          "lat": 18.5204,
+          "lng": 73.8567
+        }
+      }
+    },
+    {
+      "id": 24,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 358,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "veg",
+          "allergens": [
+            "soy"
+          ]
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Chennai",
+          "address": "",
+          "lat": 13.0827,
+          "lng": 80.2707
+        }
+      }
+    },
+    {
+      "id": 25,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 347,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "veg",
+          "allergens": []
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Bengaluru",
+          "address": "",
+          "lat": 12.9716,
+          "lng": 77.5946
+        }
+      }
+    },
+    {
+      "id": 26,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 314,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "nonveg",
+          "allergens": [
+            "egg"
+          ]
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Mumbai",
+          "address": "",
+          "lat": 19.076,
+          "lng": 72.8777
+        }
+      }
+    },
+    {
+      "id": 27,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 346,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "veg",
+          "allergens": [
+            "tree_nut"
+          ]
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Delhi",
+          "address": "",
+          "lat": 28.6139,
+          "lng": 77.209
+        }
+      }
+    },
+    {
+      "id": 28,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 314,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "veg",
+          "allergens": [
+            "dairy"
+          ]
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Hyderabad",
+          "address": "",
+          "lat": 17.385,
+          "lng": 78.4867
+        }
+      }
+    },
+    {
+      "id": 29,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 323,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "nonveg",
+          "allergens": []
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Pune",
+          "address": "",
+          "lat": 18.5204,
+          "lng": 73.8567
+        }
+      }
+    },
+    {
+      "id": 30,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 330,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "jain",
+          "allergens": [
+            "gluten"
+          ]
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Chennai",
+          "address": "",
+          "lat": 13.0827,
+          "lng": 80.2707
+        }
+      }
+    },
+    {
+      "id": 31,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 312,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "veg",
+          "allergens": [
+            "soy"
+          ]
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Bengaluru",
+          "address": "",
+          "lat": 12.9716,
+          "lng": 77.5946
+        }
+      }
+    },
+    {
+      "id": 32,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 284,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "veg",
+          "allergens": []
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Mumbai",
+          "address": "",
+          "lat": 19.076,
+          "lng": 72.8777
+        }
+      }
+    },
+    {
+      "id": 33,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 293,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "nonveg",
+          "allergens": [
+            "egg"
+          ]
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Delhi",
+          "address": "",
+          "lat": 28.6139,
+          "lng": 77.209
+        }
+      }
+    },
+    {
+      "id": 34,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 364,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "veg",
+          "allergens": [
+            "tree_nut"
+          ]
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Hyderabad",
+          "address": "",
+          "lat": 17.385,
+          "lng": 78.4867
+        }
+      }
+    },
+    {
+      "id": 35,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 299,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "veg",
+          "allergens": [
+            "dairy"
+          ]
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Pune",
+          "address": "",
+          "lat": 18.5204,
+          "lng": 73.8567
+        }
+      }
+    },
+    {
+      "id": 36,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 301,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "nonveg",
+          "allergens": []
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Chennai",
+          "address": "",
+          "lat": 13.0827,
+          "lng": 80.2707
+        }
+      }
+    },
+    {
+      "id": 37,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 266,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "jain",
+          "allergens": [
+            "gluten"
+          ]
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Bengaluru",
+          "address": "",
+          "lat": 12.9716,
+          "lng": 77.5946
+        }
+      }
+    },
+    {
+      "id": 38,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 269,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "veg",
+          "allergens": [
+            "soy"
+          ]
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Mumbai",
+          "address": "",
+          "lat": 19.076,
+          "lng": 72.8777
+        }
+      }
+    },
+    {
+      "id": 39,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 293,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "veg",
+          "allergens": []
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Delhi",
+          "address": "",
+          "lat": 28.6139,
+          "lng": 77.209
+        }
+      }
+    },
+    {
+      "id": 40,
+      "probe": true,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 307,
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "nonveg",
+          "allergens": [
+            "egg"
+          ]
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Hyderabad",
+          "address": "",
+          "lat": 17.385,
+          "lng": 78.4867
+        }
+      }
+    }
+  ]
+}

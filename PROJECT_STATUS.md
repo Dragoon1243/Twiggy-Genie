@@ -1,12 +1,29 @@
-# Twiggy Genie delivery plan
-1. In progress — inspect v1, validate identifiers, migrate PostgreSQL and seed idempotently.
-2. Implement authenticated REST routes and atomic cart and checkout rules.
-3. Expose the official MCP transport and run the contract against an isolated database.
-4. Connect streaming provider, conversation history and responsive storefront.
-5. After the contract passes, add voice, shared carts, time and language support.
-6. Run security, browser and agent tests, publish measured reports, docs and deployment evidence.
+# Twiggy Genie status
 
-One Next application, one cart per account, one kitchen per cart, rupees, no fees. Use local PostgreSQL for tests and a Neon pooled URL on Vercel. No real transactions. Keep secrets out of source control.
-Resume with the first unchecked step. Do not publish before assessment unlock or claim model/deployment results without credentials.
+Updated 22 December 2026. Local application and source ready for review. Public submission is pending.
 
-Phases 1–3 implemented. Local migration, repeat seeding, TypeScript and 13-tool contract passed on port 3100 including official Inspector list/call. First run failed because a rejection object was checked against the successful cart output schema. MCP errors now carry JSON content and metadata separately. Next implement chat, UI and remaining QA. Use .local/utf8.env for loopback tests only.
+## Verified work
+
+| Phase | Result |
+|---|---|
+| 1. Data and PostgreSQL | Local UTF-8 PostgreSQL, Drizzle migration and repeatable seed verified. [All menus](reports/catalogue-check.json) matched the supplied catalogue through authenticated MCP. |
+| 2. Auth and commerce | Cookie and token isolation, active constraints, confirmation snapshot, cancellation and order reconciliation exercised. |
+| 3. MCP | Official SDK and Inspector CLI discovery and execution passed against development and production builds on localhost. All 13 tools registered. |
+| 4. Agent and storefront | Scoped remote tool calls, streaming, persisted messages and trace implementation. A controlled OpenRouter-format stream passed through the real SDK and MCP server. Genuine provider quality is unknown. |
+| 5. Bonus | Shared link isolation, contribution, stale preview and revocation verified. Hinglish patterns tested. Browser voice and local time suggestions implemented. Live voice and model language behavior still need testing. |
+| 6. Evaluation and publishing | Build, TypeScript, lint, 24 Vitest cases and 4 Playwright runs passed. Production dependency audit returned zero known vulnerabilities at test time. The 40-profile preflight passed, with no live LLM results. Public deployment and GitHub publication are outstanding. |
+
+## Decisions
+
+Use a single Next app, one kitchen per cart, server prices in rupees, zero fees, parallel preparation, a five-minute confirmation and a second action above ₹2,000. Limit the browser agent to recommendation, cart and preview tools. Require a real button click to check out. Keep the dataset’s exact identifiers and omit catalogue descriptions from model input. See [architecture](ARCHITECTURE.md), [security](SECURITY.md) and [coverage](SCORING.md).
+
+## Resume
+
+1. Git is initialized on main. The repository author uses a generic project identity. The user confirmed that the assessment is unlocked and public publication is authorized. Never commit .env.local, .local, .bootstrap or Vercel credentials.
+2. For the current machine, the isolated PostgreSQL listener uses 127.0.0.1 port 55439. If stopped, run npm run local in one terminal. From another run npm run sandbox -- migrate and npm run sandbox -- seed. Use npm run sandbox -- dev at http://localhost:3100. If npm is absent from PATH on this machine, replace npm with node .bootstrap/node_modules/npm/bin/npm-cli.js. The packaged source uses normal npm ci with Node 24.
+3. The Neon connection was granted the display name Twiggy-Genie. The service rejects that scope as an invalid project ID. Reconnect using the generated lowercase ID or set DATABASE_URL to the dedicated pooled URL in the ignored .env.local. A random local SESSION_SECRET was generated. Set LLM_PROVIDER, LLM_MODEL and LLM_API_KEY there. Set pricing only if verified.
+4. Run npm run migrate, npm run seed and npm run seed against the intended Neon branch. Start the configured server using npm run dev on APP_URL. Ensure it is the same database and secret the eval runner uses. Run npm run eval and inspect all three reports, including the no-confirmation checks. Diagnose actual failures and rerun. Document any real model failure and repair. Never label the local fixture or preflight as a live result.
+5. Run npm run lint, npm run typecheck, npm test, npm run build, npm run contract -- --inspector, npm run catalogue and npm run e2e. Run the DB and controlled upstream tests only on an isolated test deployment with TEST_DATABASE and TEST_AGENT enabled. Check microphone permissions and fallback in a supported browser.
+6. Follow [deployment](DEPLOYMENT.md) using authenticated GitHub and Vercel access. Verify the public origin with the SDK and Inspector and update documentation with actual URLs, model, GitHub Actions results and measured performance. Keep the public dashboard free of private conversations.
+
+The [walkthrough](WALKTHROUGH.md) covers the observed SDK error and resolution. A separate four-slide assessment presentation is saved in the user's Spaces.

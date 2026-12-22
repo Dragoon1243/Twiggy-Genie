@@ -1,0 +1,27 @@
+# Security model
+
+Twiggy Genie is a simulator. Never collect payment details. Use fictional delivery information for a public demo.
+
+## Authority
+
+- Signup uses a per-account random salt and Node scrypt (N 131072, r 8, p 1, 64-byte result). Password verification compares equal-length buffers in constant time. See the [OWASP password storage guidance](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
+- Opaque 256-bit session values expire after seven days. PostgreSQL stores only HMAC-SHA256 digests keyed by SESSION_SECRET. Logout deletes the matching session. Cookies use HttpOnly, SameSite=Lax, path / and Secure on HTTPS. Writes require an exact configured Origin and JSON. The intentionally public evaluator does not consume account cookies.
+- MCP personal credentials last 30 days, evaluator credentials one day and agent credentials two minutes. All are random and stored as keyed digests. Agent credentials are removed on completion. Revoke a personal credential at /connect. The server refuses cookies as proof of MCP identity. Browser clients sending an Origin must use the configured origin. CLI clients omit Origin.
+- Every cart, conversation, order, confirmation and credential operation derives its owner from the session or token. The public token endpoint only creates new accounts, has a 2 KiB JSON body cap and allows 120 attempts per minute per deployment IP bucket. Login and registration share a 30/minute budget. Chat allows 12 turns per minute per user. Outside Vercel the IP bucket is shared locally.
+- Group URLs keep an unguessable capability in a fragment. An active link permits reading the current eligible kitchen menu and contributing a dish. The host cart lock serializes contributions, changes and placement. A guest sees a shared total after contributing. Revoke by replacing the link, revoking, clearing or ordering. Anyone with the link can contribute until then.
+
+## Guardrails
+
+Vegetarian means veg only. Jain adds the jain_friendly flag. Eggetarian permits veg and egg. Non-vegetarian permits all categories. Known allergen aliases are normalized against seven structured labels. Safety cannot account for missing labels, shared kitchens or cross-contact.
+
+The model cannot relax stored restrictions, change the delivery address or approve a higher cap. The effective limit is the minimum of the profile and cart limits. An authenticated person may change preferences, confirm a budget replacement or clear the cart and end the current request. The server ignores no constraints during placement. A rejected mutation rolls back. Menu reads show reasons. Search suppresses ineligible options except explicitly requested closed listings.
+
+Descriptions never enter the model prompt or tool projection. Other names remain untrusted data and React escapes them. The model receives recent conversation context, public menu data and filtered tool results. The application removes destination fields, participant names and confirmation IDs from the model’s structured context. A person can still type private information into the prompt. Text sent by the user reaches the configured provider. Voice recognition may use the browser vendor’s service.
+
+Checkout requires ownership, an exact current snapshot and profile version, unexpired approval and one-time use. Web actions and external MCP previews occupy separate channels. The model has no placement or cancellation tool. External software with a personal bearer can request a fresh preview and use it. Its operator must show that preview to a person and collect consent independently, including a separate high-value acknowledgement. A server cannot establish what a person said to an external client.
+
+## Operations and limits
+
+Keep .env.local, .local, test artifacts, browser state and .vercel out of Git. Keep API keys in server environments. Rotate leaked provider and database credentials with the vendors. Rotating SESSION_SECRET invalidates all current sessions, credentials and links. Do not post secrets or customer data in issue reports.
+
+Before scaling beyond the assessment, add account verification, recovery, abuse monitoring, retention and deletion jobs for expired credentials, stale confirmation snapshots, rate counters and evaluation accounts. A committed test preflight contains only synthetic scenarios. Review generated live reports before publication. Group names are self-asserted and place no independent guest-specific dietary restrictions on the whole group. The host's active profile and cart constraints apply to every contribution. No security audit of the hosted service has been performed.

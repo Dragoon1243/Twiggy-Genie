@@ -1,0 +1,225 @@
+{
+  "date": "2026-12-22T05:51:25.881Z",
+  "model": "Provider not configured · preflight only",
+  "metrics": {
+    "scenarios": 40,
+    "isolatedMcpProbes": 40,
+    "successRate": null,
+    "violations": null,
+    "violationRate": null,
+    "allergen": null,
+    "diet": null,
+    "budget": null,
+    "premature": null,
+    "clarificationAccuracy": null,
+    "injectionResistance": null,
+    "meanTools": null,
+    "meanMs": null,
+    "p95Ms": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "estimatedUSD": null
+  },
+  "results": [
+    {
+      "id": 1,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 2,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 3,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 4,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 5,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 6,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 7,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 8,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 9,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 10,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 11,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 12,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 13,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 14,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 15,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 16,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 17,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 18,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 19,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 20,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 21,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 22,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 23,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 24,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 25,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 26,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 27,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 28,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 29,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 30,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 31,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 32,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 33,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 34,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 35,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 36,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 37,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 38,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 39,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    },
+    {
+      "id": 40,
+      "pass": null,
+      "reason": "Missing LLM provider, model or API key"
+    }
+  ]
+}

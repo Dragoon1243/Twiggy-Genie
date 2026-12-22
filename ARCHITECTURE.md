@@ -1,0 +1,40 @@
+# Request lifecycle and design decisions
+
+## Application boundary
+
+Next App Router serves web views, a JSON API, the chat stream, the order stream and the stateless MCP endpoint from one project. Each process uses a small pg pool through Drizzle. The pool can disappear between invocations. Every durable decision lives in PostgreSQL. A pooled Neon URL lets functions use interactive transactions and row locks.
+
+The [schema](lib/schema.ts) separates users from profiles, sessions and bearer credentials. One user owns a versioned cart, its restrictions, line items, confirmations and orders. Each dish references one restaurant. Each order has an immutable cart snapshot, normalized order lines and a status history unique by order and state. Conversation messages reference their conversation. Tool events reference the assistant message. Memory records the opt-in state and history cutoff. A host has at most one active group invitation. The migration creates 19 tables including rate counters.
+
+## Catalogue and filtering
+
+The seed validates lengths, every sequential ID, enum values, foreign keys and 25 dishes per kitchen. Inserts and conflict updates run together and leave accounts and purchases alone. Descriptions occupy a separate column. The search projection only selects structured catalogue data.
+
+Search loads at most one city's catalogue, or one named menu, and applies deterministic filters in TypeScript. A one-edit tolerance applies to long keywords. Numbered words must match, and restaurant_name uses normalized full equality. Browsing another city's menu marks those dishes ineligible. At much larger scale, indexed text search and a spatial index would avoid scanning every local dish.
+
+| City | Approximate default latitude | Longitude |
+|---|---:|---:|
+| Bengaluru | 12.9716 | 77.5946 |
+| Mumbai | 19.0760 | 72.8777 |
+| Delhi | 28.6139 | 77.2090 |
+| Hyderabad | 17.3850 | 78.4867 |
+| Chennai | 13.0827 | 80.2707 |
+| Pune | 18.5204 | 73.8567 |
+
+These coordinates are simulation defaults. Free text addresses do not geocode. Users may supply a latitude and longitude pair. Haversine distance uses a 6,371 km sphere. Estimated minutes equal preparation minutes plus ceil(distance in km × ROUTE_FACTOR × 60 / TRAVEL_KMH). The default detour factor is 1.3 and speed is 24 km/h. One kitchen prepares all portions concurrently, so the longest item ETA sets the cart estimate. No delivery charge, tax or hidden fee applies. All amounts are integer rupees.
+
+## Request paths
+
+1. Cookie routes check the origin on writes and resolve the session. MCP checks the bearer hash and expiry on every request. The public evaluation route validates a bounded profile and creates a user and token atomically. See [security](SECURITY.md).
+2. The typed registry validates the action. Restaurant and menu requests use POST /api/restaurants and /api/menu. Cart reads use GET /api/cart and edits use POST /api/cart/{add,update,remove,clear}. Order history uses GET /api/orders. Preview, place, track and cancel use POST /api/orders/{preview,place,track,cancel}. JSON bodies use the corresponding MCP argument shapes.
+3. Commerce locks the owner's cart, profile and restrictions. Catalogue rows used for mutations receive share locks. Policy combines restrictions by intersecting diets, unioning exclusions and taking the smaller budget and ETA cap. A one-kitchen rule rejects mixed carts. Removing an item and clearing the cart remain possible after a profile change.
+4. A preview supersedes the earlier preview for that account and channel. The valid window is five minutes. On placement the service compares a fresh snapshot with the stored one, including prices, account-specific limits, destination, versions and restaurant availability. A consumed or expired ID fails. The second web approval is a separate request. A unique confirmation foreign key and transaction protect against concurrent duplicate purchases. The same transaction writes all lines, records PLACED, consumes the ID, revokes any group link and empties the cart.
+5. The status reconciler derives outstanding transitions from persisted creation time. It records ACCEPTED at 15 seconds, PREPARING at 45, OUT_FOR_DELIVERY at 120 and DELIVERED at 240. This accelerated demo clock is independent of the travel estimate. Cancellation is allowed before preparation. The timeline survives process restarts. GET /api/stream polls persisted state for a bounded 45-second response. EventSource reconnects and the UI also polls after transport errors. No process must remain alive for an order to progress.
+
+## Agent and MCP
+
+The official SDK creates a new server and Web Standard Streamable HTTP transport for each POST. There is no affinity, session ID map or long-running MCP worker. A short-lived scoped agent token connects through the same origin and transport as an external client. Registered tools depend on its scope. An external bearer can never redeem a web preview.
+
+For a chat turn the service loads the account's recent messages and trace context. It preserves newly recognized dietary, allergen, amount and ETA constraints before calling the provider. A missing referent can trigger a direct follow-up. Otherwise the AI SDK streams tool calls in a loop bounded by seven steps, twelve calls, one edit and a 49-second provider deadline. The adapter asks MCP for tool schemas and supplies sanitized results. A cart edit must reference a known candidate. The adapter preserves explicit quantity language and numbered restaurant names where recognized. The output stream carries text fragments, redacted trace events, usage and a separate preview packet. The server persists the message and events together. User approval uses a cookie action outside the model's scope. Text alone cannot place an order.
+
+The time-of-day suggestions use Asia/Kolkata. Voice recognition fills an editable text draft. Hinglish uses a combination of explicit patterns and model instructions. Natural language coverage is incomplete. A dedicated authorization model for guest identities and a formal semantic evaluation would be appropriate before a real commerce rollout.

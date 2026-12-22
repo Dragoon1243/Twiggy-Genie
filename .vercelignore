@@ -1,0 +1,12 @@
+.bootstrap
+.local
+.env*
+test-results
+docs
+reports
+tests
+.git
+dist
+*.log
+*.tsbuildinfo
+playwright-report
