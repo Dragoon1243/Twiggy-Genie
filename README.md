@@ -35,7 +35,7 @@ Visit [localhost:3100](http://localhost:3100), create an account and choose a di
 | SESSION_SECRET | Random server-only HMAC key, at least 32 characters. Rotation invalidates credentials and invites. |
 | APP_URL | Trusted canonical origin for cookie request checks, remote MCP and tests. |
 | LLM_PROVIDER | `gemini`, `groq` or `openrouter` |
-| LLM_MODEL, LLM_API_KEY | Provider model with tool and streaming support, and its server-only key |
+| LLM_MODEL, LLM_API_KEY | Tool-capable model and server-only key. The template selects [Gemini 3.1 Flash-Lite](https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite). |
 | TRAVEL_KMH, ROUTE_FACTOR | Positive numbers. Defaults are 24 and 1.3. |
 | PRICE_INPUT, PRICE_OUTPUT | Optional USD per million tokens for the configured model. Leave blank if unknown. |
 | TEST_DATABASE, TEST_AGENT | Enable isolated database and controlled streaming tests with `true`. Never set on the deployment. |
@@ -128,8 +128,9 @@ Use a returned eligible ID for the authenticated account. Show the exact total a
 | npm run contract -- --inspector | Real authenticated HTTP client, concurrent checkout and Inspector |
 | npm run e2e | Playwright account, cart, checkout, guest and access scenarios |
 | npm run eval | 40 sample agent scenarios. Requires the same database and SESSION_SECRET as APP_URL. |
-| npm run build | Standalone Next.js production build |
+| npm run eval -- --only=1,2 | Recheck selected cases in a separate timestamped report directory |
+| npm run build | Next.js production build using webpack |
 
 For the isolated server prefix the script with `npm run sandbox --`, for example `npm run sandbox -- contract -- --inspector`. The integration fixture uses an intercepted upstream response and real MCP. It never contributes to model evaluation.
 
-The [catalogue sweep](reports/catalogue-check.json) verified all 3,000 dish IDs, attributes and menu eligibility decisions under six test profiles. The local preflight reached 40 isolated MCP accounts. No live model score is available. See [evaluation methodology](EVALUATION.md), [walkthrough](WALKTHROUGH.md), [evidence matrix](SCORING.md) and [project status](PROJECT_STATUS.md). Live provider behavior, hosted deployment, physical microphone input and external clients beyond the locally tested SDK and Inspector remain unverified.
+On 22 December 2026 the local release passed lint, type checking, the production build, 34 Vitest cases and eight Playwright runs in Chrome. Inspector discovered the tools and called `view_cart`. The browser suite checks recovery after disconnect, permission denial and editable dictation with synthetic speech events. The [catalogue sweep](reports/catalogue-check.json) verified all 3,000 dish IDs, attributes and menu eligibility decisions under six test profiles. The local preflight reached 40 isolated MCP accounts. No live model score is available. See [evaluation methodology](EVALUATION.md), [walkthrough](WALKTHROUGH.md), [evidence matrix](SCORING.md) and [project status](PROJECT_STATUS.md). Live provider behavior, hosted deployment, physical microphone input and external clients beyond the locally tested SDK and Inspector remain unverified.

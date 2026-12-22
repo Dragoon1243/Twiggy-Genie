@@ -20,6 +20,12 @@ I moved the structured error into MCP metadata and included its JSON text with i
 
 A second failure came from a broad intent rule. “Change address” enabled cart edits. The policy now recognizes quantity changes specifically and excludes address instructions. The adversarial test passes. The model has no profile mutation tool.
 
+## A request with no order verb
+
+A customer might simply say “masala dosa for two.” The quantity parser already understood two, but the permission rule only allowed cart changes when the sentence included an action verb. A request with a dish and portion count can now reach preview. Selecting a different dish fails before mutation. Questions and browsing prompts remain read-only. The [policy regression tests](tests/policy.test.ts) cover all three cases. This finding came from reviewing the dataset against the code.
+
+For the local demonstration I also interrupted the order stream. Both desktop and mobile browsers made another cart request using the polling fallback. The voice tests simulated an unavailable browser API, a permission error and a successful transcript. The text remained editable and no chat request was sent automatically.
+
 ## Live demonstration checklist
 
 - [ ] Open the home page, create a test account and set vegetarian plus peanut avoidance.
