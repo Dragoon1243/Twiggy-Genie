@@ -1,9 +1,12 @@
+node_modules
+.next
+.vercel
 .bootstrap
 .local
 .env*
 test-results
 docs
-reports
+/reports
 tests
 .git
 dist

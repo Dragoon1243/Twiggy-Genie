@@ -4,6 +4,8 @@
 
 Use a dedicated Neon project or branch. Select its pooled PostgreSQL connection string with TLS for DATABASE_URL. Keep the credential in .env.local and Vercel's encrypted project variables. Use an isolated branch for CI or destructive development experiments.
 
+The migration script derives the direct endpoint from [Neon's standard pooled host](https://neon.com/docs/connect/connection-pooling). It removes the `-pooler` suffix on the endpoint ID only for migrations and preserves TLS parameters. The server and seed use the supplied URL unchanged.
+
 ```sh
 npm ci
 npm run migrate

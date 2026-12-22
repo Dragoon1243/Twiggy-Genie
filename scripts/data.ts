@@ -3,6 +3,9 @@ import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { z } from "zod";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
+import { drizzle } from "drizzle-orm/node-postgres";
+import { Pool } from "pg";
+import { migrationURL } from "../lib/database-url";
 import { sql, count } from "drizzle-orm";
 import { db, pool } from "../lib/db";
 import { rest, dish } from "../lib/types";
@@ -13,7 +16,16 @@ const load = (file: string) =>
 async function main() {
   assert(process.env.DATABASE_URL, "DATABASE_URL required");
   if (process.argv[2] === "migrate") {
-    await migrate(db, { migrationsFolder: "drizzle" });
+    const direct = new Pool({
+      connectionString: migrationURL(process.env.DATABASE_URL),
+      connectionTimeoutMillis: 15000,
+      max: 1,
+    });
+    try {
+      await migrate(drizzle(direct), { migrationsFolder: "drizzle" });
+    } finally {
+      await direct.end();
+    }
     console.log("Migrations applied");
     return;
   }
@@ -49,13 +61,11 @@ async function main() {
       await tx
         .insert(dishes)
         .values(
-          ds
-            .slice(i, i + 500)
-            .map((data) => ({
-              id: data.id,
-              restaurant: data.restaurant_id,
-              data,
-            })),
+          ds.slice(i, i + 500).map((data) => ({
+            id: data.id,
+            restaurant: data.restaurant_id,
+            data,
+          })),
         )
         .onConflictDoUpdate({
           target: dishes.id,
@@ -80,4 +90,15 @@ async function main() {
     "dishes",
   );
 }
-main().finally(() => pool.end());
+main()
+  .catch((error: unknown) => {
+    // Database errors can carry connection parameters or large seed payloads.
+    const cause = (error as { cause?: { code?: string } })?.cause ?? error;
+    const code = (cause as { code?: string })?.code;
+    console.error(
+      "Catalogue setup failed",
+      code ?? "Check DATABASE_URL and schema",
+    );
+    process.exitCode = 1;
+  })
+  .finally(() => pool.end());
