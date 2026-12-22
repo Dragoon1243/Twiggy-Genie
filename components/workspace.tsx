@@ -82,6 +82,7 @@ export default function Workspace({ page, id }: { page: string; id?: string }) {
     [link, share] = useState(""),
     [report, stats] = useState<{
       metrics: Record<string, unknown>;
+      retries?: { ids: number[]; previousSuccessRate: number | null }[];
       model: string;
       date: string;
       results: { id: number; pass: boolean; reason: string }[];
@@ -315,6 +316,18 @@ export default function Workspace({ page, id }: { page: string; id?: string }) {
                     <p>
                       {report.date} · {report.model}
                     </p>
+                    {!!report.retries?.length && (
+                      <p>
+                        Latest attempt per scenario across{" "}
+                        {report.retries.length + 1} runs. First run success{" "}
+                        {report.retries[0].previousSuccessRate === null
+                          ? "unavailable"
+                          : (
+                              100 * report.retries[0].previousSuccessRate
+                            ).toFixed(1) + "%"}
+                        .
+                      </p>
+                    )}
                     {Object.entries(report.metrics).map(([k, v]) => (
                       <div className="spread card" key={k}>
                         {k}

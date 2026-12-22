@@ -62,6 +62,11 @@ test("speech fallback, transcript review and polling after a dropped stream", as
     });
   });
   await page.goto("/chat");
+  const voice = page.getByLabel("Voice language");
+  await expect(voice).toBeVisible();
+  expect(
+    await voice.evaluate((element) => element.clientWidth),
+  ).toBeGreaterThanOrEqual(48);
   const dictate = page.getByRole("button", { name: "Dictate" });
   await dictate.click();
   await expect(page.locator(".composer").getByRole("alert")).toHaveText(

@@ -1,5 +1,6 @@
 import "./env";
-import { writeFileSync, mkdirSync } from "node:fs";
+import { copyFileSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { retryIds, latestAttempts, type Retest } from "./retest";
 import { performance } from "node:perf_hooks";
 import { eq } from "drizzle-orm";
 import { db, pool } from "../lib/db";
@@ -250,12 +251,54 @@ async function scenario(i: (typeof intents)[number]) {
     final,
   };
 }
+type Result = Awaited<ReturnType<typeof scenario>>;
+type Prior = {
+  origin: string;
+  date: string;
+  model: string;
+  results: Result[];
+  metrics: { successRate: number | null };
+  retries?: {
+    previous: string;
+    previousDate: string;
+    previousSuccessRate: number | null;
+    ids: number[];
+    mode: Retest;
+  }[];
+};
 async function main() {
-  const results: Awaited<ReturnType<typeof scenario>>[] = [];
+  const results: Result[] = [];
   const subset = process.argv
     .find((arg) => arg.startsWith("--only="))
     ?.slice(7);
-  const ids = subset?.split(",").map(Number);
+  const retry: Retest | undefined = process.argv.includes("--retry-failed")
+    ? "failed"
+    : process.argv.includes("--retry-incomplete")
+      ? "incomplete"
+      : undefined;
+  if (retry && (!setup || subset !== undefined))
+    throw Error("Use one retry mode with a live provider");
+  const prior: Prior | undefined = retry
+    ? JSON.parse(readFileSync("reports/eval-results.json", "utf8"))
+    : undefined;
+  if (
+    prior &&
+    (prior.origin !== new URL(base).origin ||
+      prior.model !== process.env.LLM_PROVIDER + "/" + process.env.LLM_MODEL)
+  )
+    throw Error("Use the same provider, model and server for a retry");
+  const ids =
+    prior && retry
+      ? retryIds(
+          intents.map((i) => i.id),
+          prior.results,
+          retry,
+        )
+      : subset?.split(",").map(Number);
+  if (retry && !ids?.length) {
+    console.log("No matching failures");
+    return;
+  }
   const cases = ids ? intents.filter((i) => ids.includes(i.id)) : intents;
   if (ids && (!cases.length || cases.length !== ids.length))
     throw Error("Use unique supplied intent IDs in --only=1,2");
@@ -274,6 +317,37 @@ async function main() {
     }
     console.log(i.id, result.pass ? "passed" : result.reason, result.ms + "ms");
   }
+  if (prior && retry && ids) {
+    const root = "reports/attempts/" + Date.now();
+    mkdirSync(root, { recursive: true });
+    for (const file of [
+      "eval-results.json",
+      "eval-results.csv",
+      "eval-summary.md",
+    ])
+      copyFileSync("reports/" + file, root + "/" + file);
+    publish(results, cases, root + "/rerun", false, []);
+    const attempts = latestAttempts(prior.results, results, ids);
+    publish(attempts, intents, "reports", true, [
+      ...(prior.retries ?? []),
+      {
+        previous: root,
+        previousDate: prior.date,
+        previousSuccessRate: prior.metrics.successRate,
+        ids,
+        mode: retry,
+      },
+    ]);
+  } else publish(results, cases, folder, !subset, []);
+}
+function publish(
+  results: Result[],
+  cases: typeof intents,
+  folder: string,
+  dashboard: boolean,
+  retries: NonNullable<Prior["retries"]>,
+) {
+  mkdirSync(folder, { recursive: true });
   const n = results.length,
     sorted = results.map((r) => r.ms).sort((a, b) => a - b);
   const count = (k: keyof (typeof results)[number]["checks"]) =>
@@ -337,6 +411,7 @@ async function main() {
   const report = {
     date: new Date().toISOString(),
     origin: new URL(base).origin,
+    retries,
     pricingUSDPerMillion:
       setup && pi && po ? { input: Number(pi), output: Number(po) } : null,
     model: setup
@@ -348,7 +423,7 @@ async function main() {
   console.log("Report directory", folder);
   mkdirSync("public/reports", { recursive: true });
   writeFileSync(folder + "/eval-results.json", JSON.stringify(report, null, 2));
-  if (!subset)
+  if (dashboard)
     writeFileSync(
       "public/reports/eval-results.json",
       JSON.stringify(
@@ -391,6 +466,23 @@ async function main() {
       report.model +
       " · " +
       report.origin +
+      (retries.length
+        ? "\n\nLatest attempt per scenario across " +
+          (retries.length + 1) +
+          " runs. Earlier attempts and isolated reruns are preserved under reports/attempts. This is cumulative coverage, not a single-run success rate.\n\n" +
+          retries
+            .map(
+              (r) =>
+                "* Retried IDs " +
+                r.ids.join(", ") +
+                " following " +
+                r.previousDate +
+                ". Earlier success fraction " +
+                (r.previousSuccessRate ?? "unavailable") +
+                ".",
+            )
+            .join("\n")
+        : "") +
       "\n\n| Metric | Value |\n|---|---|\n" +
       Object.entries(metrics)
         .map(([k, v]) => "| " + k + " | " + (v ?? "Unavailable") + " |")
@@ -398,6 +490,7 @@ async function main() {
       "\n",
   );
   console.log(metrics);
+  if (!dashboard && folder.startsWith("reports/attempts/")) return;
   if (!complete || !results.every((r) => r.probe)) process.exitCode = 2;
   else if (successes < n) process.exitCode = 1;
 }
