@@ -125,6 +125,7 @@ Use a returned eligible ID for the authenticated account. Show the exact total a
 | npm run typecheck | Strict TypeScript |
 | npm test | Unit suite. Enable TEST_DATABASE and TEST_AGENT on a test server for integration tests. |
 | npm run catalogue | Compare all 120 MCP menus with the original JSON and independently check eligibility |
+| npm run smoke | Check public health, token issuance without redirects or cookies, and the bearer’s exact MCP profile. Add `-- --live` for a paid browser chat check. |
 | npm run contract -- --inspector | Real authenticated HTTP client, concurrent checkout and Inspector |
 | npm run e2e | Playwright account, cart, checkout, guest and access scenarios |
 | npm run eval | 40 sample agent scenarios. Requires the same database and SESSION_SECRET as APP_URL. |

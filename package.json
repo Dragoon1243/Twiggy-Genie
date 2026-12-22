@@ -17,6 +17,7 @@
     "migrate": "tsx scripts/data.ts migrate",
     "seed": "tsx scripts/data.ts seed",
     "contract": "tsx scripts/contract.ts",
+    "smoke": "tsx scripts/smoke.ts",
     "catalogue": "tsx scripts/catalogue.ts",
     "local": "tsx scripts/local.ts",
     "sandbox": "node scripts/sandbox.mjs"

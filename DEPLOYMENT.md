@@ -33,8 +33,12 @@ Run with APP_URL set to the public origin. The contract creates synthetic profil
 
 ```sh
 curl -fsS "$APP_URL/api/health"
+npm run smoke
 npm run contract -- --inspector
+npm run smoke -- --live
 ```
+
+The live smoke check uses a synthetic account, one real chat turn and local Chrome or Playwright Chromium. It captures a screenshot under the ignored .local folder. Run it only with provider quota available.
 
 Expect a JSON health response, an unauthorized response for an invalid bearer, 13 discovered tools and passing Inspector discovery and execution. Verify signup and a live streamed tool trace through the public UI. Validate the order from another request and after a redeploy. Run the evaluation harness with the same server credentials and a provider key. Publish only aggregate, reviewed results. Record the real URL, commit, test date and model in the README.
 
