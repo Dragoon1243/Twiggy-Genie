@@ -1,29 +1,28 @@
-# Twiggy Genie status
+# Twiggy Genie release status
 
-Updated 22 December 2026. Local application and source ready for review. Public submission is pending.
+Updated 22 December 2026. Production serves application commit [59fb99a](https://github.com/Dragoon1243/Twiggy-Genie/commit/59fb99a) at the unchanged [submitted URL](https://twiggy-genie-plum.vercel.app). The [source](https://github.com/Dragoon1243/Twiggy-Genie) and [evaluation dashboard](https://twiggy-genie-plum.vercel.app/evaluation) are public. The [weighted evidence matrix](SCORING.md) maps all seven mandatory categories and the four bonus implementations. Official points remain with the evaluator.
 
-## Verified work
+## Release checks
 
-| Phase | Result |
+| Area | Evidence |
 |---|---|
-| 1. Data and PostgreSQL | Local and Neon PostgreSQL verified. The pooled Neon connection used authenticated TLS 1.3. A direct migration created 19 tables. Two seeds and a database check showed 120 restaurants, 111 open, 3,000 dishes and no broken references. [All menus](reports/catalogue-check.json) matched the supplied catalogue through authenticated MCP. |
-| 2. Auth and commerce | Cookie and token isolation, active constraints, confirmation snapshot, cancellation and order reconciliation exercised. |
-| 3. MCP | Official SDK and Inspector CLI discovery and execution passed against development and production builds on localhost. All 13 tools registered. |
-| 4. Agent and storefront | Scoped remote tool calls, streaming, persisted messages and trace implementation. A controlled OpenRouter-format stream passed through the real SDK and MCP server. Genuine provider quality is unknown. |
-| 5. Bonus | Shared link isolation, contribution, stale preview and revocation verified. Hinglish patterns tested. Browser voice and local time suggestions implemented. Live voice and model language behavior still need testing. |
-| 6. Evaluation and publishing | Build, TypeScript, lint, 34 Vitest cases and 8 Playwright runs passed. Production dependency audit returned zero known vulnerabilities at test time. The 40-profile preflight passed, with zero completed Gemini turns. Separate reruns preserve the full report. [GitHub](https://github.com/Dragoon1243/Twiggy-Genie) is public. The [initial GitHub Actions run](https://github.com/Dragoon1243/Twiggy-Genie/actions/runs/51060004725) passed in 2m 18s on a8001a8. Public application deployment is pending. |
+| Storage | Neon PostgreSQL in Singapore. TLS 1.3, 19 tables, migration and two seed runs verified. [120 restaurants, 111 open and 3,000 dishes](reports/catalogue-check.json) with zero broken references. |
+| Agent | Genuine Gemini 3.1 Flash-Lite against remote MCP. The original 40-case run passed 27. The [latest result per case](reports/eval-summary.md) passed 38 after four separate retries. All 40 latest turns completed, with zero measured structured violations. |
+| Evaluator | Anonymous POST /api/eval/token worked without signup, cookies or special deployment credentials. [Health](https://twiggy-genie-plum.vercel.app/api/health) and the public report returned HTTP 200. Unauthenticated MCP returned 401 as designed. |
+| MCP | The official SDK found 13 typed tools at [the submitted endpoint](https://twiggy-genie-plum.vercel.app/mcp). Inspector listed and called tools. Auth, isolation, closed restaurants, concurrent redemption, cancellation and high-value checks passed. |
+| Engineering | Lint, TypeScript, production build and 37 Vitest cases passed with an isolated database and streaming fixture. Production dependency audit reported zero known vulnerabilities at test time. [Release CI](https://github.com/Dragoon1243/Twiggy-Genie/actions/runs/51108951665) passed after fixing a sign-out race. |
+| Browser | Ten Playwright runs passed locally and ten against production at 1440 × 940 and 390 × 844. Checked logout invalidation, public reports, group contributions, revocation, budget approval and polling recovery. [Screenshots](docs) capture the submitted domain. |
+| Bonus | Live Hinglish results and a ₹300 cap verified. Guest contribution and host-only checkout passed. Simulated speech recognition, editable transcript, permission fallback, reading aloud dispatch and two Indian meal times passed on both production layouts. Physical audio hardware is unverified. |
+| Presentation | The editable four-slide assessment deck includes the first run, latest results and the outstanding two catalogue misses. See the [demonstration checklist](WALKTHROUGH.md). |
 
-## Decisions
+## Operating decisions
 
-Use a single Next app, one kitchen per cart, server prices in rupees, zero fees, parallel preparation, a five-minute confirmation and a second action above ₹2,000. Limit the browser agent to recommendation, cart and preview tools. Require a real button click to check out. Keep the dataset’s exact identifiers and omit catalogue descriptions from model input. See [architecture](ARCHITECTURE.md), [security](SECURITY.md) and [coverage](SCORING.md).
+One kitchen per cart, integer rupee prices, zero fees, parallel preparation, five-minute preview and a second approval above ₹2,000. Only the web customer can place a web order. The model cannot consume its own preview. MCP clients must collect consent independently. Order status is derived from durable timestamps. See [architecture](ARCHITECTURE.md) and [security](SECURITY.md).
 
-## Resume
+## Remaining limits and continuation
 
-1. The local main branch tracks origin/main at [Dragoon1243/Twiggy-Genie](https://github.com/Dragoon1243/Twiggy-Genie). Use the existing repository. The repository author uses a generic project identity. The user confirmed that the assessment is unlocked and public publication is authorized. Never commit .env.local, .local, .bootstrap or Vercel credentials.
-2. For the current machine, the isolated PostgreSQL listener uses 127.0.0.1 port 55439. If stopped, run npm run local in one terminal. From another run npm run sandbox -- migrate and npm run sandbox -- seed. Use npm run sandbox -- dev at http://localhost:3100. If npm is absent from PATH on this machine, replace npm with node .bootstrap/node_modules/npm/bin/npm-cli.js. The packaged source uses normal npm ci with Node 24.
-3. The ignored .env.local contains the verified pooled Neon DATABASE_URL. Direct database access works independently of the connector’s invalid project scope. A random local SESSION_SECRET was generated. Gemini 3.1 Flash-Lite and standard text list prices are configured locally. Set LLM_API_KEY in that file.
-4. The database is migrated and seeded. Set APP_URL for the runner to the public production origin. Ensure it is the same database and secret the eval runner uses. Run npm run eval and inspect all three reports, including the no-confirmation checks. Diagnose actual failures and rerun. Document any real model failure and repair. Never label the local fixture or preflight as a live result.
-5. Run npm run lint, npm run typecheck, npm test, npm run build, npm run contract -- --inspector, npm run catalogue and npm run e2e. Run the DB and controlled upstream tests only on an isolated test deployment with TEST_DATABASE and TEST_AGENT enabled. Check microphone permissions and fallback in a supported browser.
-6. The Vercel CLI is signed in and linked to the existing twiggy-genie project on Node 24. Its assigned production hostname is twiggy-genie-plum.vercel.app. APP_URL, SESSION_SECRET, DATABASE_URL, LLM_PROVIDER and LLM_MODEL are configured for production. Add LLM_API_KEY as a production secret via stdin. Use the linked project for deployment. Follow [deployment](DEPLOYMENT.md) using authenticated GitHub access. Verify the public origin with the SDK and Inspector and update documentation with actual URLs, model, GitHub Actions results and measured performance. Keep the public dashboard free of private conversations.
-
-The [walkthrough](WALKTHROUGH.md) covers the observed SDK error and resolution. A separate four-slide assessment presentation is saved in the user's Spaces.
+1. Keep the existing public repository, Vercel project and production alias. Use [availability checks](https://github.com/Dragoon1243/Twiggy-Genie/actions/workflows/production.yml) and the [recovery guide](DEPLOYMENT.md#availability-through-31-january-2027) through 31 January 2027. No paid billing was enabled. Provider outages and quota exhaustion remain possible.
+2. Keep cases 15 and 29 as failures unless a genuine eligible match exists. No open restaurant lists chicken biryani in Delhi or Pune. Both attempts asked before substituting and kept carts empty. Only one sample labels injection. See [evaluation limits and retry history](EVALUATION.md).
+3. To recheck without Gemini usage, set APP_URL to the submitted origin and run `npm run smoke -- --monitor` and `npm run contract -- --inspector`. Use `npm run smoke -- --live` only when live model quota is available. Keep sessions, authentication links and credentials out of source control.
+4. Use Node 24 and `npm ci`. The isolated launcher is `npm run local`. In a second shell use `npm run sandbox -- migrate`, `npm run sandbox -- seed` and `npm run sandbox -- dev`. Never point fixture tests at production. Run lint, typecheck, tests and build, then verify the public deployment after an application change.
+5. All original and retry evidence is committed. An unrestricted evaluation replaces the latest report. Preserve the archives, follow [the rerun protocol](EVALUATION.md#reproduce), and rebuild when the dashboard data changes. Never replace provider failures with fixture results.

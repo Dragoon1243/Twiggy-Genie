@@ -132,4 +132,24 @@ test("speech fallback, transcript review and polling after a dropped stream", as
   expect(
     (await (await page.request.get("/api/cart")).json()).items,
   ).toHaveLength(0);
+
+  // Exercise the real Read aloud control with a synthetic conversation.
+  // Capture dispatch to Web Speech without playing audio on the host.
+  const content = "Review your cart before checkout.";
+  await page.route("**/api/chats?id=*", (route) =>
+    route.fulfill({ json: [{ role: "assistant", content }] }),
+  );
+  await page.goto("/chat/" + randomUUID());
+  await page.getByLabel("Voice language").selectOption("hi-IN");
+  await page.evaluate(() => {
+    window.speechSynthesis.speak = (utterance) => {
+      document.body.dataset.readAloud = utterance.lang + "|" + utterance.text;
+    };
+  });
+  await page.getByRole("button", { name: "Read aloud" }).click();
+  await expect(page.locator("body")).toHaveAttribute(
+    "data-read-aloud",
+    "hi-IN|" + content,
+  );
+  expect(sent).toBe(0);
 });

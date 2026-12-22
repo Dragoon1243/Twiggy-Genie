@@ -42,6 +42,25 @@ npm run smoke -- --live
 
 The live smoke check uses a synthetic account, one real chat turn and local Chrome or Playwright Chromium. It captures a screenshot under the ignored .local folder. Run it only with provider quota available.
 
-Expect a JSON health response, an unauthorized response for an invalid bearer, 13 discovered tools and passing Inspector discovery and execution. Verify signup and a live streamed tool trace through the public UI. Validate the order from another request and after a redeploy. Run the evaluation harness with the same server credentials and a provider key. Publish only aggregate, reviewed results. Record the real URL, commit, test date and model in the README.
+Expect a JSON health response, an unauthorized response for an invalid bearer, 13 discovered tools and passing Inspector discovery and execution. Verify signup and a live streamed tool trace through the public UI. Validate the order from another request and after a redeploy. Run the evaluation harness with the same server credentials and a provider key. Serve only the reviewed summary and scenario statuses on the public dashboard. Record the real URL, commit, test date and model in the README.
 
 The local deployment uses a generated session secret. A different secret is recommended for the public environment. Keep the previous Vercel deployment available for rollback. A code rollback does not undo database migrations. Use backward-compatible migrations or restore to a separate Neon branch before switching production traffic.
+
+## Availability through 31 January 2027
+
+Keep the existing [repository](https://github.com/Dragoon1243/Twiggy-Genie), [production application](https://twiggy-genie-plum.vercel.app) and [MCP endpoint](https://twiggy-genie-plum.vercel.app/mcp) unchanged. Release 59fb99a was deployed to the existing Vercel project from a clean Git archive. The repository and the application use separate release processes. Pushing documentation alone does not update the Vercel alias.
+
+The [Production availability workflow](https://github.com/Dragoon1243/Twiggy-Genie/actions/workflows/production.yml) runs at 03:17 and 14:17 UTC (08:47 and 19:47 IST) in December and January. Its date check stops scheduled probes after 31 January 2027. Manual dispatch remains available. The schedule uses a standard public Linux runner with read-only repository access and no deployment or provider secrets. See [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) and [scheduling limitations](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+
+Each probe checks repository visibility and the README link, then the homepage, public dashboard, catalogue readiness and report. It obtains a fresh test bearer without cookies, verifies an anonymous MCP request is rejected, discovers 13 tools and inspects the new cart and profile. It makes up to three attempts with short waits to tolerate a cold start. It never generates chat replies, changes a cart or places an order. It creates a disposable evaluator identity per successful token request. No billing upgrade is required by the workflow.
+
+### When a check fails
+
+1. Open the failed Actions step and rerun the workflow. A failed run is visible in Actions. Notification delivery depends on the repository owner's settings. Scheduled runs can be delayed or skipped, and GitHub cannot independently report its own complete outage.
+2. For a source failure, check public visibility, the main branch and the exact production link in README. Keep the same owner and project name.
+3. For a site failure, inspect Vercel's production alias and protection settings. Test the submitted alias in a new browser context. Keep user sessions private and allow anonymous access to the token route. A bare request to /mcp should return 401. If a regression followed a release, roll the existing project's production alias back to the last verified deployment and repeat the smoke test.
+4. For a health failure, check Neon availability, free quotas, TLS and the pooled DATABASE_URL. Retry after a cold start. Check the dataset counts before any seed repair. Never drop the production database, reset accounts or rerun migrations to address an ordinary connection timeout.
+5. For a model failure, check free quota, API key validity and configured model availability in the provider console. Keep manual ordering and MCP available. Never activate paid billing or send traffic to a different provider without approval. A live check consumes quota, so use it separately from the scheduled probe.
+6. After recovery, run `npm run smoke -- --monitor` with production APP_URL. Run the contract after a backend change. Keep credentials and tokens out of logs, issues and screenshots.
+
+Uptime depends on Vercel, Neon, GitHub and Gemini service availability and quotas. The checks detect regressions. They cannot ensure uninterrupted service or automatically recover suspended provider accounts.

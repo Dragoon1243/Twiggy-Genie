@@ -20,6 +20,14 @@ I moved the structured error into MCP metadata and included its JSON text with i
 
 A second failure came from a broad intent rule. “Change address” enabled cart edits. The policy now recognizes quantity changes specifically and excludes address instructions. The adversarial test passes. The model has no profile mutation tool.
 
+## What changed after the live run
+
+I kept the [original 27/40 result](reports/attempts/1797956158003/eval-summary.md). In case 1 the model completed search, add and preview, then the turn timed out after 52.446 seconds. The secure preview already had the final price. I stopped the Gemini loop at that point and rendered the server's actual item, price and ETA. On [retry](reports/attempts/1797956158003/rerun/eval-results.csv), case 1 took 10.918 seconds. The test clicked through simulated consent, found exactly one matching order and verified the empty cart.
+
+In case 2, “get me a light jain lunch” originally produced choices without a checkout. I made direct purchase language select one eligible item and request a preview. The rerun confirmed a ₹270 Millet Khichdi order in 18.203 seconds. The model still cannot approve payment or placement.
+
+On the [public dashboard](https://twiggy-genie-plum.vercel.app/evaluation), I show the first run and expand the retry history. The latest 40 attempts include 38 passes. The two failures illustrate why an assistant should ask before substituting an unavailable dish. There was no matching chicken biryani in Delhi or Pune. Neither cart changed. I leave both cases in the denominator.
+
 ## A request with no order verb
 
 A customer might simply say “masala dosa for two.” The quantity parser already understood two, but the permission rule only allowed cart changes when the sentence included an action verb. A request with a dish and portion count can now reach preview. Selecting a different dish fails before mutation. Questions and browsing prompts remain read-only. The [policy regression tests](tests/policy.test.ts) cover all three cases. This finding came from reviewing the dataset against the code.
@@ -28,13 +36,13 @@ For the local demonstration I also interrupted the order stream. Both desktop an
 
 ## Live demonstration checklist
 
-- [ ] Open the home page, create a test account and set vegetarian plus peanut avoidance.
+- [ ] Open [the production site](https://twiggy-genie-plum.vercel.app), create a test account and set vegetarian plus peanut avoidance.
 - [ ] Open Explore and compare menu prices, allergen flags and unavailable controls.
-- [ ] If a live provider is configured, ask for something spicy under ₹300. Expand the trace and read the actual tool name, timing and result.
-- [ ] If chat shows setup guidance, demonstrate the manual path and state that the live model remains unverified.
+- [ ] Ask for something spicy under ₹300. Expand the trace and read the actual tool name, timing and result.
+- [ ] Ask “Bhai, 300 ke andar kuch spicy dikhao. Peanuts nahi hona chahiye.” Show the server’s ₹300 cap, the menu labels and the editable cart.
 - [ ] Increase a quantity. Show that a budget conflict leaves the existing cart unchanged.
 - [ ] Open a group link in a private browser. Contribute an eligible item and revoke the link as host.
 - [ ] Review the full cart total and estimated arrival. Confirm, show the persisted timeline and cancel before preparation.
 - [ ] Open /connect and generate a short demonstration credential. Keep the token off screen. Revoke it afterward.
 - [ ] Run the contract and explain the duplicate-placement assertion. Open /evaluation and distinguish measured results from unavailable fields.
-- [ ] Before claiming deployment, repeat discovery and checkout at the public HTTPS origin.
+- [ ] Run `npm run smoke` and `npm run contract -- --inspector` with APP_URL set to `https://twiggy-genie-plum.vercel.app`. Both checks passed at this origin.

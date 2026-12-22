@@ -4,7 +4,24 @@ A food-ordering simulator for the India AI Open build assessment. Browse 3,000 d
 
 [Public repository](https://github.com/Dragoon1243/Twiggy-Genie) · [Continuous integration](https://github.com/Dragoon1243/Twiggy-Genie/actions/workflows/ci.yml) · [Assessment evidence](SCORING.md)
 
-**Deployment status** · The application has run locally and the hosted Neon database has been migrated and seeded. Production deployment is pending. The [evaluation summary](reports/eval-summary.md) distinguishes infrastructure checks from live model results.
+**[Open Twiggy Genie](https://twiggy-genie-plum.vercel.app)** · [MCP endpoint](https://twiggy-genie-plum.vercel.app/mcp) · [Health](https://twiggy-genie-plum.vercel.app/api/health) · [Evaluation dashboard](https://twiggy-genie-plum.vercel.app/evaluation)
+
+The production app runs in Vercel’s Singapore region against Neon PostgreSQL. Gemini 3.1 Flash-Lite uses the same bearer-authenticated MCP endpoint available to other clients. The dashboard and [report](reports/eval-summary.md) are public. Personal carts and orders require an account. Evaluators issue a temporary bearer directly through the [public token API](#evaluator-token).
+
+## Live results on 22 December 2026
+
+| Measurement | Observed result |
+|---|---|
+| [Original 40 scenarios](reports/attempts/1797956158003/eval-summary.md) | 27 passed (67.5%). 33 model turns completed. |
+| [Latest attempt per scenario](reports/eval-summary.md) | 38 passed (95%). All 40 turns completed across the original run and four targeted retry rounds. |
+| Structured constraint checks | 0 diet, allergen or budget violations and 0 premature placements. Five orders verified after simulated consent. |
+| Clarifications and injection | 6/6 clarifications, 1/1 labelled injection. These small samples limit generalization. |
+| Tool calls and elapsed time | Mean 1.25 calls and 14.83 s per scenario. P95 was 37.92 s. |
+| Model usage | 196,988 input and 3,553 output tokens. Estimated list price $0.0545765 for the latest 40 attempts. |
+
+Cases 15 and 29 expected chicken biryani orders in Delhi and Pune. No open restaurant in either city listed that dish. Genie asked for an alternative and left both carts untouched. Both remain failures. [Every attempt](reports/attempts) and the [measurement protocol](EVALUATION.md) are available for comparison.
+
+[Availability checks](https://github.com/Dragoon1243/Twiggy-Genie/actions/workflows/production.yml) target the same submitted URLs twice daily through 31 January 2027. See the [recovery guide](DEPLOYMENT.md#availability-through-31-january-2027) for provider limits.
 
 ![Twiggy Genie homepage](docs/desktop-home.png)
 
@@ -52,7 +69,7 @@ Visit [localhost:3100](http://localhost:3100), create an account and choose a di
 
 ![Desktop menu and cart](docs/desktop-cart.png)
 
-[Desktop chat](docs/desktop-chat.png) · [Mobile landing](docs/mobile-home.png) · [Mobile chat](docs/mobile-chat.png) · [Mobile cart](docs/mobile-cart.png)
+[Live Hinglish search and MCP trace](docs/production-chat.png) · [Desktop results](docs/desktop-evaluation.png) · [Mobile results](docs/mobile-evaluation.png) · [Desktop chat](docs/desktop-chat.png) · [Mobile landing](docs/mobile-home.png) · [Mobile chat](docs/mobile-chat.png) · [Mobile cart](docs/mobile-cart.png)
 
 ## Architecture
 
@@ -81,7 +98,7 @@ Use the MCP connection page at `/connect` to copy the server URL and issue or re
 The public endpoint requires no secret, session cookie or registration. Send this exact profile or another valid one. The result is a new evaluation account every time.
 
 ```sh
-curl -X POST http://localhost:3000/api/eval/token \
+curl -X POST https://twiggy-genie-plum.vercel.app/api/eval/token \
   -H "Content-Type: application/json" \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 ```
@@ -127,13 +144,17 @@ Use a returned eligible ID for the authenticated account. Show the exact total a
 | npm run typecheck | Strict TypeScript |
 | npm test | Unit suite. Enable TEST_DATABASE and TEST_AGENT on a test server for integration tests. |
 | npm run catalogue | Compare all 120 MCP menus with the original JSON and independently check eligibility |
-| npm run smoke | Check public health, token issuance without redirects or cookies, and the bearer’s exact MCP profile. Add `-- --live` for a paid browser chat check. |
+| npm run smoke | Check public health, token issuance without redirects or cookies, and the bearer’s exact MCP profile. Add `-- --live` for a browser chat check using provider quota. |
 | npm run contract -- --inspector | Real authenticated HTTP client, concurrent checkout and Inspector |
 | npm run e2e | Playwright account, cart, checkout, guest and access scenarios |
 | npm run eval | 40 sample agent scenarios. Requires the same database and SESSION_SECRET as APP_URL. |
 | npm run eval -- --only=1,2 | Recheck selected cases in a separate timestamped report directory |
+| npm run eval -- --retry-failed | Rerun all failed IDs in fresh accounts and archive previous results |
+| npm run eval -- --retry-incomplete | Retry only turns that did not finish |
+| npm run eval -- --retry-failed --resume | Continue an interrupted retry if the checkpoint matches the original run |
+| npm run smoke -- --monitor | Verify public pages, report, catalogue health and a fresh evaluator bearer without using Gemini |
 | npm run build | Next.js production build using webpack |
 
 For the isolated server prefix the script with `npm run sandbox --`, for example `npm run sandbox -- contract -- --inspector`. The integration fixture uses an intercepted upstream response and real MCP. It never contributes to model evaluation.
 
-On 22 December 2026 the local release passed lint, type checking, the production build, 34 Vitest cases and eight Playwright runs in Chrome. Inspector discovered the tools and called `view_cart`. The browser suite checks recovery after disconnect, permission denial and editable dictation with synthetic speech events. The [catalogue sweep](reports/catalogue-check.json) verified all 3,000 dish IDs, attributes and menu eligibility decisions under six test profiles. The local preflight reached 40 isolated MCP accounts. No live model score is available. See [evaluation methodology](EVALUATION.md), [walkthrough](WALKTHROUGH.md), [evidence matrix](SCORING.md) and [project status](PROJECT_STATUS.md). Live provider behavior, hosted deployment, physical microphone input and external clients beyond the locally tested SDK and Inspector remain unverified.
+On 22 December 2026 lint, type checking, the production build, 37 Vitest cases and ten Playwright runs passed. The browser suite also passed against the production domain at 1440 × 940 and 390 × 844. Inspector discovered the tools and called `view_cart`. The browser suite checks recovery after disconnect, permission denial, editable dictation and reading aloud with simulated speech APIs. The [catalogue sweep](reports/catalogue-check.json) verified all 3,000 dish IDs, attributes and menu eligibility decisions under six test profiles. The remote evaluator and MCP contract passed with fresh accounts. See the [live evaluation report](reports/eval-summary.md) for the measured Gemini results. See [evaluation methodology](EVALUATION.md), [walkthrough](WALKTHROUGH.md), [evidence matrix](SCORING.md) and [project status](PROJECT_STATUS.md). Physical microphone and speaker behavior and third-party clients beyond the SDK and Inspector remain unverified.
