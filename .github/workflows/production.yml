@@ -23,20 +23,32 @@ jobs:
       - if: steps.window.outputs.active
         name: Check anonymous access to the submitted repository and source
         run: |
-          curl --retry 2 --max-time 20 -fsS https://api.github.com/repos/Dragoon1243/Twiggy-Genie | jq -e '.private == false and .archived == false and .default_branch == "main"'
-          curl --retry 2 --max-time 20 -fsS https://raw.githubusercontent.com/Dragoon1243/Twiggy-Genie/main/README.md | grep -Fq "$APP_URL"
-      - if: steps.window.outputs.active
+          # Verify what a reviewer sees, without an API token or a shared REST quota.
+          repo=Dragoon1243/Twiggy-Genie
+          read_public() {
+            local status
+            status=$(curl --retry 2 --retry-all-errors --max-time 20 -fsS -o "$2" -w '%{http_code}' "$1")
+            test "$status" = 200
+          }
+          read_public "https://github.com/$repo" "$RUNNER_TEMP/repo.html"
+          grep -Fq "$repo" "$RUNNER_TEMP/repo.html"
+          read_public "https://raw.githubusercontent.com/$repo/$GITHUB_SHA/README.md" "$RUNNER_TEMP/readme.md"
+          grep -Fq "$APP_URL" "$RUNNER_TEMP/readme.md"
+      - if: ${{ !cancelled() && steps.window.outputs.active == 'true' }}
+        id: checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - if: steps.window.outputs.active
+      - if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
+        id: node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
-      - if: steps.window.outputs.active
+      - if: ${{ !cancelled() && steps.node.outcome == 'success' }}
+        id: dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
-      - if: steps.window.outputs.active
+      - if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         name: Check application, seed, report, public token and remote MCP
         run: |
           for attempt in 1 2 3; do
