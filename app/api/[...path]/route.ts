@@ -43,12 +43,22 @@ async function api(req: NextRequest) {
     });
   if (!post && path === "health") {
     const result = await db.execute(
-      sql`select (select count(*) from dishes)=3000 and (select count(*) from restaurants)=120 as ready`,
+      sql`select (select count(*) from dishes)=3000
+             and (select count(*) from restaurants)=120
+             and (select count(*) from restaurants where data->>'is_open'='true')=111
+             and not exists (select 1 from dishes d left join restaurants r on r.id=d.restaurant where r.id is null)
+             as ready`,
     );
     check(result.rows[0]?.ready, "CATALOGUE", "Catalogue seed required.", 503);
     return reply({
       ok: true,
-      ai: !!(process.env.LLM_API_KEY && process.env.LLM_MODEL),
+      ai: !!(
+        process.env.LLM_API_KEY &&
+        process.env.LLM_MODEL &&
+        ["gemini", "groq", "openrouter"].includes(
+          process.env.LLM_PROVIDER ?? "",
+        )
+      ),
     });
   }
   if (post && path === "eval/token") {
@@ -107,7 +117,13 @@ async function api(req: NextRequest) {
       .where(eq(s.users.id, uid));
     return reply({
       ...me,
-      ai: !!(process.env.LLM_API_KEY && process.env.LLM_MODEL),
+      ai: !!(
+        process.env.LLM_API_KEY &&
+        process.env.LLM_MODEL &&
+        ["gemini", "groq", "openrouter"].includes(
+          process.env.LLM_PROVIDER ?? "",
+        )
+      ),
     });
   }
   if (path === "budget" && post) {
@@ -196,13 +212,11 @@ async function api(req: NextRequest) {
       .where(and(eq(s.events.uid, uid), eq(s.events.cid, cid)))
       .orderBy(s.events.created);
     return reply(
-      rows
-        .reverse()
-        .map((m) => ({
-          role: m.role,
-          content: m.content,
-          events: events.filter((e) => e.message === m.id).map((e) => e.data),
-        })),
+      rows.reverse().map((m) => ({
+        role: m.role,
+        content: m.content,
+        events: events.filter((e) => e.message === m.id).map((e) => e.data),
+      })),
     );
   }
   throw new Fault("PATH", "Unknown API route.", 404);

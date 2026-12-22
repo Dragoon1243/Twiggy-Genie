@@ -1,0 +1,46 @@
+name: Production availability
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3,14 * 1,12 *'
+permissions:
+  contents: read
+concurrency:
+  group: production-availability
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    env:
+      APP_URL: https://twiggy-genie-plum.vercel.app
+    steps:
+      - id: window
+        run: |
+          if [[ "$(date -u +%F)" < '2027-02-01' || "$GITHUB_EVENT_NAME" == 'workflow_dispatch' ]]; then
+            echo 'active=true' >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.window.outputs.active
+        name: Check anonymous access to the submitted repository and source
+        run: |
+          curl --retry 2 --max-time 20 -fsS https://api.github.com/repos/Dragoon1243/Twiggy-Genie | jq -e '.private == false and .archived == false and .default_branch == "main"'
+          curl --retry 2 --max-time 20 -fsS https://raw.githubusercontent.com/Dragoon1243/Twiggy-Genie/main/README.md | grep -Fq "$APP_URL"
+      - if: steps.window.outputs.active
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: steps.window.outputs.active
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - if: steps.window.outputs.active
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - if: steps.window.outputs.active
+        name: Check application, seed, report, public token and remote MCP
+        run: |
+          for attempt in 1 2 3; do
+            if npm run smoke -- --monitor; then exit 0; fi
+            if [[ "$attempt" == 3 ]]; then exit 1; fi
+            sleep $((attempt * 15))
+          done

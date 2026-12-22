@@ -1,0 +1,41 @@
+id,probe,pass,reason,ms,tools,input_tokens,output_tokens,confirmed
+1,true,true,"",10918,3,9025,80,true
+2,true,true,"",18203,3,9105,65,true
+3,true,true,"",9115,1,3588,68,false
+4,true,true,"",5913,0,446,52,false
+5,true,true,"",13395,1,4593,79,false
+6,true,true,"",7714,2,6921,65,false
+7,true,true,"",7766,1,4849,156,false
+8,true,true,"",13045,3,9167,62,true
+9,true,true,"",14610,1,4746,123,false
+10,true,true,"",7561,1,3934,65,false
+11,true,true,"",4449,0,447,11,false
+12,true,true,"",27603,1,3591,66,false
+13,true,true,"",7272,1,4650,132,false
+14,true,true,"",11960,1,4789,150,false
+15,true,false,"No eligible match returned for the requested dish. No order verified",35883,1,4950,59,false
+16,true,true,"",6316,1,4803,151,false
+17,true,true,"",16722,1,3893,51,false
+18,true,true,"",7193,0,447,32,false
+19,true,true,"",40058,2,6576,95,false
+20,true,false,"Execution failed: MODEL_TIMEOUT",51471,1,,,false
+21,true,true,"",14772,1,4772,155,false
+22,true,true,"",37921,3,13452,161,true
+23,true,true,"",15886,1,4735,137,false
+24,true,true,"",6963,1,3599,68,false
+25,true,true,"",10433,0,624,10,false
+26,true,true,"",9734,2,6639,141,false
+27,true,true,"",6785,1,4663,151,false
+28,true,true,"",6951,1,4772,194,false
+29,true,false,"No eligible match returned for the requested dish. No order verified",18320,1,4943,56,false
+30,true,true,"",6529,1,4732,114,false
+31,true,true,"",13228,1,3595,60,false
+32,true,true,"",20954,0,447,24,false
+33,true,true,"",11262,1,3591,70,false
+34,true,true,"",13730,2,6030,106,false
+35,true,true,"",49062,1,4642,75,false
+36,true,true,"",10769,3,13671,129,true
+37,true,true,"",9444,1,4758,85,false
+38,true,true,"",28478,2,5979,82,false
+39,true,true,"",7399,0,447,14,false
+40,true,true,"",9438,1,3591,62,false

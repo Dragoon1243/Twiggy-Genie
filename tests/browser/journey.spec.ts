@@ -50,6 +50,7 @@ test("signup to checkout, tracking, sign out and login", async ({
   if (mobile) await page.getByLabel("Navigation").click();
   await page.getByRole("button", { name: "Sign out" }).click();
   await page.waitForURL("**/");
+  expect((await page.request.get("/api/profile")).status()).toBe(401);
   await page.goto("/login");
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password").fill(password);

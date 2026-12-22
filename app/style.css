@@ -1130,3 +1130,51 @@ b {
     transition: none !important;
   }
 }
+
+.evaluation {
+  width: min(1100px, 92%);
+  margin: 28px auto 64px;
+  display: grid;
+  gap: 18px;
+  overflow-wrap: anywhere;
+}
+.evaluation h1 {
+  margin-top: 22px;
+  font-size: clamp(36px, 5vw, 60px);
+}
+.evaluation h3 {
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+.evaluation .card {
+  padding: 22px;
+}
+.evaluation a:not(.brand), .evaluation summary {
+  color: var(--green);
+  font-weight: 700;
+}
+.evaluation .spread { justify-content: space-between; }
+.evaluation .card p, .evaluation dl > div {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.evaluation dd { font-weight: 700; text-align: right; }
+.evaluation b { color: var(--green); margin-right: 12px; }
+.eval-summary {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 24px;
+  align-items: center;
+  background: var(--paper);
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+}
+.eval-summary strong { font-size: 48px; line-height: 1.1; color: var(--green); }
+.eval-summary details { margin-top: 8px; }
+.eval-columns { display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 960px) {
+  .eval-columns, .eval-summary { grid-template-columns: 1fr; }
+  .evaluation .brand { font-size: 19px; }
+  .evaluation { font-size: 14px; }
+}

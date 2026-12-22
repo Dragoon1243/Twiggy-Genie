@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { Landing, Auth } from "@/components/welcome";
+import Evaluation from "@/components/evaluation";
 import Workspace from "@/components/workspace";
 export default async function Page({
   params,
@@ -8,6 +9,7 @@ export default async function Page({
 }) {
   const { slug = [] } = await params;
   const [page, id] = slug;
+  if (page === "evaluation" && slug.length === 1) return <Evaluation />;
   if (!page) return <Landing />;
   if (page === "signup" || page === "login")
     return <Auth signup={page === "signup"} />;
@@ -19,7 +21,6 @@ export default async function Page({
       "orders",
       "profile",
       "connect",
-      "evaluation",
       "join",
     ].includes(page)
   )

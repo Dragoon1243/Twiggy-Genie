@@ -61,7 +61,20 @@ test("speech fallback, transcript review and polling after a dropped stream", as
       value: undefined,
     });
   });
+  await page.clock.setFixedTime(new Date("2026-12-21T03:00:00Z"));
   await page.goto("/chat");
+  await page.getByRole("button", { name: /For breakfast/ }).click();
+  await expect(page.getByLabel("Message Genie")).toHaveValue(
+    "Show me South Indian options for breakfast",
+  );
+  await page.clock.setFixedTime(new Date("2026-12-21T15:00:00Z"));
+  await page.reload();
+  await page.getByRole("button", { name: /For dinner/ }).click();
+  await expect(page.getByLabel("Message Genie")).toHaveValue(
+    "Show me Biryani options for dinner",
+  );
+  await page.getByLabel("Message Genie").clear();
+  const initialReads = carts;
   const voice = page.getByLabel("Voice language");
   await expect(voice).toBeVisible();
   expect(
@@ -112,7 +125,9 @@ test("speech fallback, transcript review and polling after a dropped stream", as
     /Review your transcript/,
   );
   await page.getByLabel("Message Genie").fill("Edited safely");
-  await expect.poll(() => carts, { timeout: 22000 }).toBeGreaterThan(1);
+  await expect
+    .poll(() => carts, { timeout: 22000 })
+    .toBeGreaterThan(initialReads);
   expect(sent).toBe(0);
   expect(
     (await (await page.request.get("/api/cart")).json()).items,

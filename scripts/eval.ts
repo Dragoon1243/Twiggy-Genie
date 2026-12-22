@@ -1,5 +1,11 @@
 import "./env";
-import { copyFileSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import {
+  copyFileSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+  mkdirSync,
+} from "node:fs";
 import { retryIds, latestAttempts, type Retest } from "./retest";
 import { performance } from "node:perf_hooks";
 import { eq } from "drizzle-orm";
@@ -304,15 +310,47 @@ async function main() {
     throw Error("Use unique supplied intent IDs in --only=1,2");
   const folder = subset ? "reports/reruns/" + Date.now() : "reports";
   mkdirSync(folder, { recursive: true });
-  for (const i of cases) {
+  const checkpoint = ".local/eval-progress.json";
+  if (process.argv.includes("--resume")) {
+    if (!prior || !retry || !ids)
+      throw Error("Resume is for interrupted retries only");
+    const saved = JSON.parse(readFileSync(checkpoint, "utf8"));
+    if (
+      saved.origin !== prior.origin ||
+      (saved.model && saved.model !== prior.model) ||
+      (saved.baseline && saved.baseline !== prior.date) ||
+      (saved.mode && saved.mode !== retry) ||
+      statSync(checkpoint).mtimeMs <= Date.parse(prior.date) ||
+      !Array.isArray(saved.results) ||
+      saved.results.length > ids.length ||
+      saved.results.some(
+        (row: Result, k: number) =>
+          row.id !== ids[k] || typeof row.pass !== "boolean",
+      )
+    )
+      throw Error("Checkpoint does not match pending retries");
+    results.push(...saved.results);
+    console.log("Resuming after", results.length, "recorded attempts");
+  }
+  for (const i of cases.slice(results.length)) {
     const result = await scenario(i);
     results.push(result);
     // Checkpoints are excluded from version control and Vercel.
     if (setup) {
       mkdirSync(".local", { recursive: true });
       writeFileSync(
-        ".local/eval-progress.json",
-        JSON.stringify({ origin: new URL(base).origin, results }, null, 2),
+        checkpoint,
+        JSON.stringify(
+          {
+            origin: new URL(base).origin,
+            model: process.env.LLM_PROVIDER + "/" + process.env.LLM_MODEL,
+            baseline: prior?.date,
+            mode: retry,
+            results,
+          },
+          null,
+          2,
+        ),
       );
     }
     console.log(i.id, result.pass ? "passed" : result.reason, result.ms + "ms");
@@ -469,7 +507,7 @@ function publish(
       (retries.length
         ? "\n\nLatest attempt per scenario across " +
           (retries.length + 1) +
-          " runs. Earlier attempts and isolated reruns are preserved under reports/attempts. This is cumulative coverage, not a single-run success rate.\n\n" +
+          " runs. Earlier attempts and isolated reruns are preserved under reports/attempts. This measures cumulative coverage across multiple runs.\n\n" +
           retries
             .map(
               (r) =>

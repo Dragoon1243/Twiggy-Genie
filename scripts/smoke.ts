@@ -25,6 +25,27 @@ async function main() {
   const ready = await health.json();
   assert.equal(ready.ok, true);
   console.log(origin, "health OK, provider configured:", ready.ai);
+  if (process.argv.includes("--monitor")) {
+    assert.equal(ready.ai, true);
+    for (const [path, marker] of [
+      ["/", "Twiggy"],
+      ["/evaluation", "Agent evaluation"],
+    ]) {
+      stage = "public page " + path;
+      const page = await get(path);
+      assert.equal(page.status, 200);
+      assert((await page.text()).includes(marker));
+    }
+    stage = "public evaluation report";
+    const report = await get("/reports/eval-results.json");
+    assert.equal(report.status, 200);
+    const data = await report.json();
+    assert.equal(data.origin, origin);
+    assert.equal(data.results?.length, 40);
+    assert.equal(data.metrics?.isolatedMcpProbes, 40);
+    assert.equal(typeof data.metrics?.successRate, "number");
+    console.log("Public pages and live evaluation report verified");
+  }
   const profile = {
     diet: "veg",
     allergens: ["peanut"],

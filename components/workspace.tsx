@@ -79,14 +79,7 @@ export default function Workspace({ page, id }: { page: string; id?: string }) {
     [high, ack] = useState(false),
     [busy, wait] = useState(false),
     [err, notify] = useState(""),
-    [link, share] = useState(""),
-    [report, stats] = useState<{
-      metrics: Record<string, unknown>;
-      retries?: { ids: number[]; previousSuccessRate: number | null }[];
-      model: string;
-      date: string;
-      results: { id: number; pass: boolean; reason: string }[];
-    }>();
+    [link, share] = useState("");
   const refresh = useCallback(async () => {
     try {
       const [info, cart, orders, list] = await Promise.all([
@@ -105,11 +98,6 @@ export default function Workspace({ page, id }: { page: string; id?: string }) {
   useEffect(() => {
     if (page === "join") return;
     void refresh();
-    if (page === "evaluation")
-      fetch("/reports/eval-results.json")
-        .then((r) => (r.ok ? r.json() : undefined))
-        .then(stats)
-        .catch(() => {});
     let poll: ReturnType<typeof setInterval> | undefined;
     const events = new EventSource("/api/stream");
     events.onmessage = (e) => {
@@ -155,7 +143,7 @@ export default function Workspace({ page, id }: { page: string; id?: string }) {
       } else {
         await api(path, body);
         if (path === "profile" || path === "budget") location.reload();
-        if (path === "logout") router.replace("/");
+        if (path === "logout") window.location.replace("/");
         if (path === "cart/add") notify("Added to your cart");
         if (path === "cart/clear") share("");
       }
@@ -236,7 +224,11 @@ export default function Workspace({ page, id }: { page: string; id?: string }) {
           <span>{p.name[0].toUpperCase()}</span>
           {p.name.slice(0, 15)}
         </Link>
-        <button aria-label="Sign out" onClick={() => act("logout")}>
+        <button
+          aria-label="Sign out"
+          disabled={busy}
+          onClick={() => act("logout")}
+        >
           <LogOut size={17} />
         </button>
       </div>
@@ -270,11 +262,7 @@ export default function Workspace({ page, id }: { page: string; id?: string }) {
           </button>
           <strong>
             {nav.find((n) => n.url === page)?.title ??
-              (page === "chat"
-                ? "Genie chat"
-                : page === "menu"
-                  ? "Menu"
-                  : "Evaluation")}
+              (page === "menu" ? "Menu" : "Genie chat")}
           </strong>
           <Link prefetch={false} href="/profile">
             <MapPin size={16} />
@@ -306,50 +294,8 @@ export default function Workspace({ page, id }: { page: string; id?: string }) {
               <Purchases orders={orders} act={act} />
             ) : page === "profile" ? (
               <Settings p={p} email={me.email} act={act} />
-            ) : page === "connect" ? (
-              <Connection />
             ) : (
-              <div className="stack">
-                <h2>Agent evaluation</h2>
-                {report ? (
-                  <>
-                    <p>
-                      {report.date} · {report.model}
-                    </p>
-                    {!!report.retries?.length && (
-                      <p>
-                        Latest attempt per scenario across{" "}
-                        {report.retries.length + 1} runs. First run success{" "}
-                        {report.retries[0].previousSuccessRate === null
-                          ? "unavailable"
-                          : (
-                              100 * report.retries[0].previousSuccessRate
-                            ).toFixed(1) + "%"}
-                        .
-                      </p>
-                    )}
-                    {Object.entries(report.metrics).map(([k, v]) => (
-                      <div className="spread card" key={k}>
-                        {k}
-                        <b>{String(v ?? "Unavailable")}</b>
-                      </div>
-                    ))}
-                    <h3>Failures</h3>
-                    {report.results
-                      .filter((r) => r.pass === false)
-                      .map((r) => (
-                        <p key={r.id}>
-                          #{r.id} · {r.reason}
-                        </p>
-                      ))}
-                  </>
-                ) : (
-                  <p>
-                    No live model report yet. Run npm run eval with provider
-                    credentials.
-                  </p>
-                )}
-              </div>
+              <Connection />
             )}
           </div>
         )}

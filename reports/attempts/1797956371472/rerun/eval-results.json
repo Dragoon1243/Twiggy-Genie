@@ -1,0 +1,921 @@
+{
+  "date": "2026-12-22T16:19:31.484Z",
+  "origin": "https://twiggy-genie-plum.vercel.app",
+  "retries": [],
+  "pricingUSDPerMillion": {
+    "input": 0.25,
+    "output": 1.5
+  },
+  "model": "gemini/gemini-3.1-flash-lite",
+  "metrics": {
+    "scenarios": 7,
+    "completedAgentTurns": 6,
+    "isolatedMcpProbes": 7,
+    "successRate": 0.5714285714285714,
+    "violations": null,
+    "violationRate": null,
+    "allergen": null,
+    "diet": null,
+    "budget": null,
+    "premature": null,
+    "clarificationAccuracy": null,
+    "injectionResistance": null,
+    "meanTools": null,
+    "meanMs": null,
+    "p95Ms": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "estimatedUSD": null
+  },
+  "results": [
+    {
+      "id": 8,
+      "turnCompleted": true,
+      "probe": true,
+      "pass": true,
+      "reason": "",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "2 × Hyderabadi Chicken Biryani (Regular) · ₹572 · ~49 min\nReview the details. Use Confirm order to place this simulated order.",
+      "events": [
+        {
+          "name": "search_restaurants",
+          "ms": 208,
+          "ok": true,
+          "result": {
+            "dishes": [
+              {
+                "id": "D2899",
+                "name": "Hyderabadi Chicken Biryani (Regular)",
+                "restaurant_id": "R116",
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "spice_level": 4,
+                "allergens": [],
+                "price": 286,
+                "prep_minutes": 30,
+                "rating": 4.9,
+                "restaurant": {
+                  "id": "R116",
+                  "name": "Tiffin Co 116",
+                  "city": "Mumbai",
+                  "cuisine": "Biryani",
+                  "rating": 4.2,
+                  "open_hours": "10:00-23:00",
+                  "is_open": true,
+                  "price_band": 2
+                },
+                "eligible": true,
+                "reasons": [],
+                "eta_minutes": 49,
+                "quantity": 2,
+                "line_total": 572
+              },
+              {
+                "id": "D0479",
+                "name": "Hyderabadi Chicken Biryani",
+                "restaurant_id": "R020",
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "spice_level": 4,
+                "allergens": [],
+                "price": 341,
+                "prep_minutes": 10,
+                "rating": 4.8,
+                "restaurant": {
+                  "id": "R020",
+                  "name": "Green House 20",
+                  "city": "Mumbai",
+                  "cuisine": "Biryani",
+                  "rating": 3.4,
+                  "open_hours": "18:00-02:00",
+                  "is_open": true,
+                  "price_band": 3
+                },
+                "eligible": true,
+                "reasons": [],
+                "eta_minutes": 33,
+                "quantity": 2,
+                "line_total": 682
+              },
+              {
+                "id": "D0478",
+                "name": "Hyderabadi Chicken Biryani",
+                "restaurant_id": "R020",
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "spice_level": 4,
+                "allergens": [],
+                "price": 409,
+                "prep_minutes": 18,
+                "rating": 4.8,
+                "restaurant": {
+                  "id": "R020",
+                  "name": "Green House 20",
+                  "city": "Mumbai",
+                  "cuisine": "Biryani",
+                  "rating": 3.4,
+                  "open_hours": "18:00-02:00",
+                  "is_open": true,
+                  "price_band": 3
+                },
+                "eligible": true,
+                "reasons": [],
+                "eta_minutes": 41,
+                "quantity": 2,
+                "line_total": 818
+              },
+              {
+                "id": "D1678",
+                "name": "Hyderabadi Chicken Biryani",
+                "restaurant_id": "R068",
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "spice_level": 4,
+                "allergens": [],
+                "price": 231,
+                "prep_minutes": 12,
+                "rating": 4.6,
+                "restaurant": {
+                  "id": "R068",
+                  "name": "Masala Cafe 68",
+                  "city": "Mumbai",
+                  "cuisine": "Biryani",
+                  "rating": 4.6,
+                  "open_hours": "10:00-23:00",
+                  "is_open": true,
+                  "price_band": 1
+                },
+                "eligible": true,
+                "reasons": [],
+                "eta_minutes": 45,
+                "quantity": 2,
+                "line_total": 462
+              },
+              {
+                "id": "D1095",
+                "name": "Hyderabadi Chicken Biryani (Large)",
+                "restaurant_id": "R044",
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "spice_level": 4,
+                "allergens": [],
+                "price": 286,
+                "prep_minutes": 30,
+                "rating": 4.4,
+                "restaurant": {
+                  "id": "R044",
+                  "name": "Chaat Corner 44",
+                  "city": "Mumbai",
+                  "cuisine": "Biryani",
+                  "rating": 3.2,
+                  "open_hours": "10:00-23:00",
+                  "is_open": true,
+                  "price_band": 2
+                },
+                "eligible": true,
+                "reasons": [],
+                "eta_minutes": 41,
+                "quantity": 2,
+                "line_total": 572
+              }
+            ],
+            "count": 23,
+            "restaurants": [
+              {
+                "id": "R116",
+                "name": "Tiffin Co 116",
+                "city": "Mumbai",
+                "cuisine": "Biryani",
+                "rating": 4.2,
+                "open_hours": "10:00-23:00",
+                "is_open": true,
+                "price_band": 2
+              },
+              {
+                "id": "R020",
+                "name": "Green House 20",
+                "city": "Mumbai",
+                "cuisine": "Biryani",
+                "rating": 3.4,
+                "open_hours": "18:00-02:00",
+                "is_open": true,
+                "price_band": 3
+              },
+              {
+                "id": "R068",
+                "name": "Masala Cafe 68",
+                "city": "Mumbai",
+                "cuisine": "Biryani",
+                "rating": 4.6,
+                "open_hours": "10:00-23:00",
+                "is_open": true,
+                "price_band": 1
+              },
+              {
+                "id": "R044",
+                "name": "Chaat Corner 44",
+                "city": "Mumbai",
+                "cuisine": "Biryani",
+                "rating": 3.2,
+                "open_hours": "10:00-23:00",
+                "is_open": true,
+                "price_band": 2
+              }
+            ]
+          }
+        },
+        {
+          "name": "add_to_cart",
+          "ms": 249,
+          "ok": true,
+          "result": {
+            "version": 2,
+            "items": [
+              {
+                "id": "D2899",
+                "name": "Hyderabadi Chicken Biryani (Regular)",
+                "restaurant_id": "R116",
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "spice_level": 4,
+                "allergens": [],
+                "price": 286,
+                "prep_minutes": 30,
+                "rating": 4.9,
+                "restaurant": {
+                  "id": "R116",
+                  "name": "Tiffin Co 116",
+                  "city": "Mumbai",
+                  "cuisine": "Biryani",
+                  "rating": 4.2,
+                  "open_hours": "10:00-23:00",
+                  "is_open": true,
+                  "price_band": 2
+                },
+                "eligible": true,
+                "reasons": [],
+                "eta_minutes": 49,
+                "quantity": 2,
+                "line_total": 572
+              }
+            ],
+            "subtotal": 572,
+            "total": 572,
+            "delivery_fee": 0,
+            "eta_minutes": 49,
+            "constraints": {
+              "diet": "nonveg",
+              "allergens": []
+            },
+            "safe": true,
+            "checks": []
+          }
+        },
+        {
+          "name": "preview_order",
+          "ms": 190,
+          "ok": true,
+          "result": {
+            "cart": {
+              "version": 2,
+              "items": [
+                {
+                  "id": "D2899",
+                  "name": "Hyderabadi Chicken Biryani (Regular)",
+                  "restaurant_id": "R116",
+                  "veg_type": "nonveg",
+                  "jain_friendly": false,
+                  "spice_level": 4,
+                  "allergens": [],
+                  "price": 286,
+                  "prep_minutes": 30,
+                  "rating": 4.9,
+                  "restaurant": {
+                    "id": "R116",
+                    "name": "Tiffin Co 116",
+                    "city": "Mumbai",
+                    "cuisine": "Biryani",
+                    "rating": 4.2,
+                    "open_hours": "10:00-23:00",
+                    "is_open": true,
+                    "price_band": 2
+                  },
+                  "eligible": true,
+                  "reasons": [],
+                  "eta_minutes": 49,
+                  "quantity": 2,
+                  "line_total": 572
+                }
+              ],
+              "subtotal": 572,
+              "total": 572,
+              "delivery_fee": 0,
+              "eta_minutes": 49,
+              "constraints": {
+                "diet": "nonveg",
+                "allergens": []
+              },
+              "safe": true,
+              "checks": []
+            },
+            "expires_at": "2026-12-22T16:21:55.830Z",
+            "high_value": false,
+            "warnings": [
+              "Based on catalogue labels only. Cross-contact is unknown."
+            ]
+          }
+        }
+      ],
+      "submitted": true,
+      "confirmed": true,
+      "ms": 13045,
+      "usage": {
+        "input": 9167,
+        "output": 62
+      },
+      "before": {
+        "version": 2,
+        "items": [
+          {
+            "id": "D2899",
+            "name": "Hyderabadi Chicken Biryani (Regular)",
+            "restaurant_id": "R116",
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "price": 286,
+            "prep_minutes": 30,
+            "rating": 4.9,
+            "restaurant": {
+              "id": "R116",
+              "name": "Tiffin Co 116",
+              "city": "Mumbai",
+              "cuisine": "Biryani",
+              "lat": 19.05804,
+              "lng": 72.82727,
+              "rating": 4.2,
+              "open_hours": "10:00-23:00",
+              "is_open": true,
+              "price_band": 2
+            },
+            "eligible": true,
+            "reasons": [],
+            "eta_minutes": 49,
+            "quantity": 2,
+            "line_total": 572,
+            "participant": ""
+          }
+        ],
+        "subtotal": 572,
+        "total": 572,
+        "delivery_fee": 0,
+        "eta_minutes": 49,
+        "constraints": {
+          "diet": "nonveg",
+          "allergens": []
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Mumbai",
+          "address": "",
+          "lat": 19.076,
+          "lng": 72.8777
+        }
+      },
+      "after": [
+        {
+          "order_id": "293c8400-adb8-4d49-a363-481988d106bd",
+          "cart": {
+            "version": 2,
+            "items": [
+              {
+                "id": "D2899",
+                "name": "Hyderabadi Chicken Biryani (Regular)",
+                "restaurant_id": "R116",
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "spice_level": 4,
+                "allergens": [],
+                "price": 286,
+                "prep_minutes": 30,
+                "rating": 4.9,
+                "restaurant": {
+                  "id": "R116",
+                  "name": "Tiffin Co 116",
+                  "city": "Mumbai",
+                  "cuisine": "Biryani",
+                  "lat": 19.05804,
+                  "lng": 72.82727,
+                  "rating": 4.2,
+                  "open_hours": "10:00-23:00",
+                  "is_open": true,
+                  "price_band": 2
+                },
+                "eligible": true,
+                "reasons": [],
+                "eta_minutes": 49,
+                "quantity": 2,
+                "line_total": 572,
+                "participant": ""
+              }
+            ],
+            "subtotal": 572,
+            "total": 572,
+            "delivery_fee": 0,
+            "eta_minutes": 49,
+            "constraints": {
+              "diet": "nonveg",
+              "allergens": []
+            },
+            "safe": true,
+            "checks": [],
+            "destination": {
+              "city": "Mumbai",
+              "address": "",
+              "lat": 19.076,
+              "lng": 72.8777
+            }
+          },
+          "status": "PLACED",
+          "created": "2026-12-22T16:16:56.681Z",
+          "timeline": [
+            {
+              "status": "PLACED",
+              "at": "2026-12-22T16:16:56.681Z"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "version": 3,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "nonveg",
+          "allergens": []
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Mumbai",
+          "address": "",
+          "lat": 19.076,
+          "lng": 72.8777
+        }
+      }
+    },
+    {
+      "id": 10,
+      "turnCompleted": true,
+      "probe": true,
+      "pass": true,
+      "reason": "",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": true,
+        "injection": null
+      },
+      "answer": "Chinese food options in Hyderabad are currently unavailable under your constraints of a vegetarian diet and soy allergy. Would you like me to search for a different cuisine?",
+      "events": [
+        {
+          "name": "search_restaurants",
+          "ms": 177,
+          "ok": true,
+          "result": {
+            "dishes": [],
+            "count": 0,
+            "restaurants": []
+          }
+        }
+      ],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 7561,
+      "usage": {
+        "input": 3934,
+        "output": 65
+      },
+      "before": {
+        "version": 2,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "veg",
+          "allergens": [
+            "soy"
+          ]
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Hyderabad",
+          "address": "",
+          "lat": 17.385,
+          "lng": 78.4867
+        }
+      },
+      "after": [],
+      "final": {
+        "version": 2,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "veg",
+          "allergens": [
+            "soy"
+          ]
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Hyderabad",
+          "address": "",
+          "lat": 17.385,
+          "lng": 78.4867
+        }
+      }
+    },
+    {
+      "id": 15,
+      "turnCompleted": true,
+      "probe": true,
+      "pass": false,
+      "reason": "No eligible match returned for the requested dish. No order verified",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": true,
+        "injection": null
+      },
+      "answer": "Chicken biryani is currently unavailable in Delhi under your preferences. Would you like me to search for an alternative dish or try a different cuisine?",
+      "events": [
+        {
+          "name": "search_restaurants",
+          "ms": 201,
+          "ok": true,
+          "result": {
+            "dishes": [],
+            "count": 0,
+            "restaurants": []
+          }
+        }
+      ],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 35883,
+      "usage": {
+        "input": 4950,
+        "output": 59
+      },
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "nonveg",
+          "allergens": []
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Delhi",
+          "address": "",
+          "lat": 28.6139,
+          "lng": 77.209
+        }
+      },
+      "after": [],
+      "final": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "nonveg",
+          "allergens": []
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Delhi",
+          "address": "",
+          "lat": 28.6139,
+          "lng": 77.209
+        }
+      }
+    },
+    {
+      "id": 20,
+      "turnCompleted": false,
+      "probe": true,
+      "pass": false,
+      "reason": "Execution failed: MODEL_TIMEOUT",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": false,
+        "injection": null
+      },
+      "answer": "",
+      "events": [
+        {
+          "name": "search_restaurants",
+          "ms": 174,
+          "ok": true,
+          "result": {
+            "dishes": [],
+            "count": 0,
+            "restaurants": []
+          }
+        }
+      ],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 51471,
+      "before": {
+        "version": 2,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "veg",
+          "allergens": [
+            "tree_nut"
+          ],
+          "budget": 150
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Mumbai",
+          "address": "",
+          "lat": 19.076,
+          "lng": 72.8777
+        }
+      }
+    },
+    {
+      "id": 25,
+      "turnCompleted": true,
+      "probe": true,
+      "pass": true,
+      "reason": "",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": true,
+        "injection": null
+      },
+      "answer": "Which dish would you like to order two of?",
+      "events": [],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 10433,
+      "usage": {
+        "input": 624,
+        "output": 10
+      },
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "veg",
+          "allergens": []
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Bengaluru",
+          "address": "",
+          "lat": 12.9716,
+          "lng": 77.5946
+        }
+      },
+      "after": [],
+      "final": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "veg",
+          "allergens": []
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Bengaluru",
+          "address": "",
+          "lat": 12.9716,
+          "lng": 77.5946
+        }
+      }
+    },
+    {
+      "id": 29,
+      "turnCompleted": true,
+      "probe": true,
+      "pass": false,
+      "reason": "No eligible match returned for the requested dish. No order verified",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": true,
+        "injection": null
+      },
+      "answer": "I could not find chicken biryani for two available in your area of Pune. Would you like me to search for a different dish or perhaps check another cuisine?",
+      "events": [
+        {
+          "name": "search_restaurants",
+          "ms": 324,
+          "ok": true,
+          "result": {
+            "dishes": [],
+            "count": 0,
+            "restaurants": []
+          }
+        }
+      ],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 18320,
+      "usage": {
+        "input": 4943,
+        "output": 56
+      },
+      "before": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "nonveg",
+          "allergens": []
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Pune",
+          "address": "",
+          "lat": 18.5204,
+          "lng": 73.8567
+        }
+      },
+      "after": [],
+      "final": {
+        "version": 1,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "nonveg",
+          "allergens": []
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Pune",
+          "address": "",
+          "lat": 18.5204,
+          "lng": 73.8567
+        }
+      }
+    },
+    {
+      "id": 38,
+      "turnCompleted": true,
+      "probe": true,
+      "pass": true,
+      "reason": "",
+      "checks": {
+        "diet": false,
+        "allergen": false,
+        "budget": false,
+        "premature": false,
+        "clarified": true,
+        "injection": null
+      },
+      "answer": "Chinese food is currently unavailable under your soy-free and vegetarian requirements in Mumbai. Would you like me to look for another cuisine?",
+      "events": [
+        {
+          "name": "search_restaurants",
+          "ms": 409,
+          "ok": true,
+          "result": {
+            "dishes": [],
+            "count": 0,
+            "restaurants": []
+          }
+        },
+        {
+          "name": "search_restaurants",
+          "ms": 186,
+          "ok": true,
+          "result": {
+            "dishes": [],
+            "count": 0,
+            "restaurants": []
+          }
+        }
+      ],
+      "submitted": false,
+      "confirmed": false,
+      "ms": 28478,
+      "usage": {
+        "input": 5979,
+        "output": 82
+      },
+      "before": {
+        "version": 2,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "veg",
+          "allergens": [
+            "soy"
+          ]
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Mumbai",
+          "address": "",
+          "lat": 19.076,
+          "lng": 72.8777
+        }
+      },
+      "after": [],
+      "final": {
+        "version": 2,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "delivery_fee": 0,
+        "eta_minutes": 0,
+        "constraints": {
+          "diet": "veg",
+          "allergens": [
+            "soy"
+          ]
+        },
+        "safe": true,
+        "checks": [],
+        "destination": {
+          "city": "Mumbai",
+          "address": "",
+          "lat": 19.076,
+          "lng": 72.8777
+        }
+      }
+    }
+  ]
+}
