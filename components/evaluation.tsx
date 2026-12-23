@@ -1,3 +1,4 @@
+import { Theme } from "./theme";
 import { Brand } from "./common";
 import summary from "@/public/reports/eval-results.json";
 
@@ -55,7 +56,10 @@ export default function Evaluation() {
     <main className="evaluation">
       <div className="spread">
         <Brand />
-        <a href="/reports/eval-results.json">Report JSON ↗</a>
+        <div className="spread">
+          <a href="/reports/eval-results.json">Report JSON ↗</a>
+          <Theme />
+        </div>
       </div>
       <h1>Agent evaluation</h1>
       <p>

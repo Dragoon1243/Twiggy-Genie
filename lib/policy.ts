@@ -40,8 +40,8 @@ export function combine(...layers: Constraints[]): Constraints {
       (!c.diet || ranking.indexOf(l.diet) < ranking.indexOf(c.diet))
     )
       c.diet = l.diet;
-    for (const k of ["budget", "max_eta"] as const)
-      if (l[k]) c[k] = Math.min(c[k] ?? Infinity, l[k]);
+    for (const k of ["budget", "max_eta", "max_price", "max_spice"] as const)
+      if (l[k] !== undefined) c[k] = Math.min(c[k] ?? Infinity, l[k]);
   }
   return c;
 }
@@ -86,6 +86,10 @@ export function issues(
     problems.push("DIET");
   if (d.allergens.some((a) => c.allergens?.includes(a)))
     problems.push("ALLERGEN");
+  if (c.max_spice !== undefined && d.spice_level > c.max_spice)
+    problems.push("SPICE");
+  if (c.max_price !== undefined && d.price > c.max_price)
+    problems.push("PRICE");
   if (c.budget && total > c.budget) problems.push("BUDGET");
   if (c.max_eta && eta(d, r, p) > c.max_eta) problems.push("ETA");
   return problems;
@@ -166,6 +170,8 @@ export function validate(cart: Cart) {
       cart.constraints.budget +
       " cap. Reduce the quantity or explicitly change the cap in Preferences.",
     ETA: "Estimated arrival exceeds your limit.",
+    PRICE: "A dish exceeds your per-item price limit.",
+    SPICE: "A dish exceeds your spice limit.",
     RESTAURANT: "Your cart is for one kitchen. Clear it before switching.",
   };
   throw new Fault(code, reason[code] ?? "Review your cart.", 409, {

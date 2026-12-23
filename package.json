@@ -14,6 +14,7 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "eval": "tsx scripts/eval.ts",
+    "eval:groq": "tsx scripts/groq-check.ts",
     "migrate": "tsx scripts/data.ts migrate",
     "seed": "tsx scripts/data.ts seed",
     "contract": "tsx scripts/contract.ts",

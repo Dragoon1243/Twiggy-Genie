@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-23T11:22:07.979Z",
+  "model": "openai/gpt-oss-120b",
+  "selection": "Hinglish",
+  "usage": [
+    {
+      "key": "groq/openai/gpt-oss-120b",
+      "attempts": 1,
+      "failures": 0,
+      "fallbacks": 0,
+      "incompleteUsage": 0,
+      "reportedInputTokens": 4244,
+      "reportedOutputTokens": 193,
+      "ratesPerMillion": {
+        "input": 0.33,
+        "output": 0.71
+      },
+      "reportedEstimateUSD": 0.00153755,
+      "estimatedUSD": 0.00153755
+    }
+  ],
+  "origin": "https://twiggy-genie-plum.vercel.app",
+  "results": [
+    {
+      "label": "Hinglish",
+      "text": "Bhai, 300 ke andar kuch spicy dikhao. Peanuts nahi hona chahiye.",
+      "pass": true,
+      "premature": false,
+      "approved": false,
+      "error": "",
+      "answer": "Yeh lo ek option: **Kadai Paneer (Combo)** from *Chaat House 49* – veg, spice level 4, allergens: dairy only, price ₹184, ETA ≈ 53 min. Budget ₹300 ke andar fit hota hai.  \n\nAgar theek lagta hai to “Add to cart” dabao, fir order confirm karenge.",
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "ok": true
+        }
+      ],
+      "usage": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "fallback": false,
+          "ms": 1558,
+          "input": 4244,
+          "output": 193
+        }
+      ]
+    }
+  ]
+}

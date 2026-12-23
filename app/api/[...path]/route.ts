@@ -1,3 +1,4 @@
+import { primary } from "@/lib/providers";
 import { NextRequest } from "next/server";
 import { eq, and, desc, sql, gt } from "drizzle-orm";
 import { z } from "zod";
@@ -52,13 +53,7 @@ async function api(req: NextRequest) {
     check(result.rows[0]?.ready, "CATALOGUE", "Catalogue seed required.", 503);
     return reply({
       ok: true,
-      ai: !!(
-        process.env.LLM_API_KEY &&
-        process.env.LLM_MODEL &&
-        ["gemini", "groq", "openrouter"].includes(
-          process.env.LLM_PROVIDER ?? "",
-        )
-      ),
+      ai: !!primary(),
     });
   }
   if (post && path === "eval/token") {
@@ -117,13 +112,7 @@ async function api(req: NextRequest) {
       .where(eq(s.users.id, uid));
     return reply({
       ...me,
-      ai: !!(
-        process.env.LLM_API_KEY &&
-        process.env.LLM_MODEL &&
-        ["gemini", "groq", "openrouter"].includes(
-          process.env.LLM_PROVIDER ?? "",
-        )
-      ),
+      ai: !!primary(),
     });
   }
   if (path === "budget" && post) {

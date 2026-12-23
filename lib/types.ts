@@ -28,6 +28,10 @@ export const aliases: Record<string, string> = {
   tree_nuts: "tree_nut",
   treenut: "tree_nut",
   treenuts: "tree_nut",
+  almonds: "tree_nut",
+  cashews: "tree_nut",
+  prawn: "shellfish",
+  shrimps: "shellfish",
   almond: "tree_nut",
   cashew: "tree_nut",
   milk: "dairy",
@@ -51,6 +55,8 @@ export const constraints = z.strictObject({
   allergens: z.array(allergy).max(20).optional(),
   budget: money.optional(),
   max_eta: z.number().int().positive().max(600).optional(),
+  max_spice: z.number().int().min(0).max(5).optional(),
+  max_price: z.number().int().nonnegative().optional(),
 });
 export type Constraints = z.infer<typeof constraints>;
 export const evalProfile = z.strictObject({

@@ -35,6 +35,7 @@ export function enforceSelection(
   args: Record<string, unknown>,
   options: Option[],
   cart: Pick<Cart, "items">,
+  action = "add_to_cart",
 ) {
   const id = args.replace_with ?? args.dish_id;
   const option =
@@ -44,6 +45,38 @@ export function enforceSelection(
     "SELECTION",
     "Look up the dish and confirm its eligibility first.",
   );
+  const current = cart.items.find(
+    (i) =>
+      i.id === args.dish_id &&
+      (i.participant ?? "") === (args.participant ?? ""),
+  );
+  const cheaper = /\b(cheaper|less expensive|lower price|sasta)\b/i.test(
+    message,
+  );
+  const milder =
+    /\b(less spicy|milder|kam spicy|reduce (?:the )?spice)\b/i.test(message);
+  const adjust = /\b(make it|isko do kar do|change quantity)\b/i.test(message);
+  if (cart.items.length && (cheaper || milder || adjust)) {
+    check(
+      action === "update_cart_item" && current,
+      "SELECTION",
+      "Edit an existing line rather than adding another dish.",
+    );
+    if (cheaper || milder) {
+      check(
+        (!cheaper || option.price < current.price) &&
+          (!milder || option.spice_level < current.spice_level),
+        "SELECTION",
+        "Choose a replacement that meets the requested change.",
+      );
+      args.quantity = current.quantity;
+    } else
+      check(
+        !args.replace_with,
+        "SELECTION",
+        "Change the quantity without replacing the dish.",
+      );
+  }
   const dish = portionDish(message);
   check(
     !dish || (" " + normal(option.name) + " ").includes(" " + dish + " "),

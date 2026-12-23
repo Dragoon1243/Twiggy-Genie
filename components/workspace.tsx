@@ -25,6 +25,7 @@ import { api, Brand } from "./common";
 import { Basket, Browse, CopyText, Purchases, type Act } from "./store";
 import { Settings, Connection } from "./settings";
 import { Chat } from "./chat";
+import { Theme } from "./theme";
 
 type Me = { profile: Profile; email: string; ai: boolean };
 type State = { cart: Cart; orders: Receipt[] };
@@ -49,7 +50,10 @@ function Guest() {
   };
   return (
     <main className="guest stack">
-      <Brand />
+      <div className="spread">
+        <Brand />
+        <Theme />
+      </div>
       <label>
         Participant name
         <input
@@ -268,6 +272,7 @@ export default function Workspace({ page, id }: { page: string; id?: string }) {
             <MapPin size={16} />
             {p.city}
           </Link>
+          <Theme />
           <button
             aria-label="Open cart"
             className="mobcart"
@@ -333,7 +338,9 @@ export default function Workspace({ page, id }: { page: string; id?: string }) {
             )}
             {modal === "preview" && ticket && (
               <>
-                <h2>{high ? "Approve high value" : "Review your order"}</h2>
+                <h2 className="review-title" key={String(high)}>
+                  {high ? "Approve high value" : "Review your order"}
+                </h2>
                 <b>{ticket.cart.items[0].restaurant.name}</b>
                 {ticket.cart.items.map((i) => (
                   <p className="spread" key={i.id + i.participant}>

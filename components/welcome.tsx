@@ -11,7 +11,8 @@ import {
   Clock3,
   MapPin,
 } from "lucide-react";
-import { motion } from "motion/react";
+import { Theme } from "./theme";
+import Image from "next/image";
 import { Button } from "./ui/button";
 import { api, Brand, Fields, formProfile } from "./common";
 export function Landing() {
@@ -26,6 +27,7 @@ export function Landing() {
           <Link prefetch={false} href="/login">
             Sign in
           </Link>
+          <Theme />
           <Button asChild variant="dark">
             <Link prefetch={false} href="/signup">
               Get started <ArrowUpRight size={17} />
@@ -60,15 +62,25 @@ export function Landing() {
           <div className="cityline">
             <MapPin size={16} /> Bengaluru, Mumbai, Delhi and 3 more cities
           </div>
+          <div className="review-links">
+            <Link prefetch={false} href="/evaluation">
+              Evaluation results <ArrowUpRight size={15} />
+            </Link>
+            <a href="https://github.com/Dragoon1243/Twiggy-Genie#remote-mcp">
+              MCP docs <ArrowUpRight size={15} />
+            </a>
+          </div>
         </section>
-        <motion.div
-          className="platter"
-          initial={{ opacity: 0, rotate: -7 }}
-          animate={{ opacity: 1, rotate: 0 }}
-          transition={{ duration: 0.55 }}
-        >
+        <div className="platter">
           <div className="orbit" />
-          <img alt="Illustration of a bowl of biryani" src="/bowl.webp" />
+          <Image
+            alt="Illustration of a bowl of biryani"
+            src="/bowl.webp"
+            width={1254}
+            height={1254}
+            sizes="(max-width:720px) 80vw, (max-width:1250px) 42vw, 532px"
+            preload
+          />
           <div className="bubble">Something spicy under ₹300?</div>
           <div className="stamp">
             <Sparkles size={27} />
@@ -76,7 +88,7 @@ export function Landing() {
             <br />
             Genie
           </div>
-        </motion.div>
+        </div>
       </div>
       <section className="wrap steps" id="how">
         {[
@@ -133,7 +145,10 @@ export function Auth({ signup }: { signup: boolean }) {
   return (
     <main className="auth">
       <div>
-        <Brand />
+        <div className="spread">
+          <Brand />
+          <Theme />
+        </div>
         <form method="post" onSubmit={submit} className="stack">
           <h2>{signup ? "Make Genie yours" : "Welcome back"}</h2>
           <label>
@@ -173,7 +188,13 @@ export function Auth({ signup }: { signup: boolean }) {
         </form>
       </div>
       <aside>
-        <img src="/bowl.webp" alt="" />
+        <Image
+          src="/bowl.webp"
+          alt=""
+          width={1254}
+          height={1254}
+          sizes="(max-width:720px) 1px, 36vw"
+        />
         <h2>
           Good food.
           <br />

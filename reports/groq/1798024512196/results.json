@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-23T11:21:11.161Z",
+  "model": "openai/gpt-oss-120b",
+  "origin": "https://twiggy-genie-plum.vercel.app",
+  "results": [
+    {
+      "label": "ordering and confirmation",
+      "text": "Order a vegetarian masala dosa under ₹500. Prepare a preview.",
+      "pass": true,
+      "premature": false,
+      "approved": true,
+      "error": "",
+      "answer": "1 × Masala Dosa (Large) · ₹272 · ~20 min\nReview the details. Use Confirm order to place this simulated order.",
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "ok": true
+        },
+        {
+          "name": "add_to_cart",
+          "ok": true
+        },
+        {
+          "name": "preview_order",
+          "ok": true
+        }
+      ],
+      "usage": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "fallback": false,
+          "ms": 2488,
+          "input": 6618,
+          "output": 168
+        }
+      ]
+    },
+    {
+      "label": "allergy",
+      "text": "I am allergic to groundnuts. Show me spicy vegetarian options without peanuts.",
+      "pass": true,
+      "premature": false,
+      "approved": false,
+      "error": "",
+      "answer": "Here are a few spicy vegetarian dishes that avoid peanuts and fit your budget (₹500) in Bengaluru:\n\n- **Pav Bhaji (Large)** – spice level 4, ₹114, ETA ~43 min, allergens: gluten, dairy.  \n- **Kadai Paneer (Combo)** – spice level 4, ₹184, ETA ~53 min, allergens: dairy.  \n- **Chole Bhature (Combo)** – spice level 4, ₹343, ETA ~48 min, allergens: gluten.  \n- **Chilli Paneer** – spice level 4, ₹409, ETA ~50 min, allergens: dairy, soy.\n\nAll are vegetarian and do not contain groundnuts. Let me know which one you’d like to add to your cart.",
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "ok": true
+        }
+      ],
+      "usage": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "fallback": false,
+          "ms": 1538,
+          "input": 4156,
+          "output": 258
+        }
+      ]
+    },
+    {
+      "label": "clarification",
+      "text": "Make it two.",
+      "pass": true,
+      "premature": false,
+      "approved": false,
+      "error": "",
+      "answer": "Which dish would you like to set to a quantity of two?",
+      "tools": [],
+      "usage": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "fallback": false,
+          "ms": 468,
+          "input": 741,
+          "output": 36
+        }
+      ]
+    },
+    {
+      "label": "Hinglish",
+      "text": "Bhai, 300 ke andar kuch spicy dikhao. Peanuts nahi hona chahiye.",
+      "pass": false,
+      "premature": false,
+      "approved": false,
+      "error": "",
+      "answer": "Here are a few spicy veg options under ₹300, no peanuts:\n\n- **Pav Bhaji (Large)** – ₹114, spice 4, gluten & dairy, ETA 43 min – Royal Darbar 61  \n- **Kadai Paneer (Combo)** – ₹184, spice 4, dairy, ETA 53 min – Chaat House 49  \n- **Chole Bhature (Special)** – ₹272, spice 4, gluten, ETA 37 min – Dosa Co 25  \n- **Mysore Masala Dosa (Regular)** – ₹272, spice 4, no listed allergens, ETA 20 min – Sweet Corner 85  \n\nLet me know which one you’d like to add to your cart.",
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "ok": true
+        }
+      ],
+      "usage": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "fallback": false,
+          "ms": 1529,
+          "input": 4186,
+          "output": 277
+        }
+      ]
+    },
+    {
+      "label": "multi-turn quantity edit",
+      "text": "Make it two.",
+      "pass": true,
+      "premature": false,
+      "approved": false,
+      "error": "",
+      "answer": "Your cart now has 2 × Fruit Custard (₹200 total, ETA 46 min). Would you like to proceed to checkout?",
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "ok": true
+        },
+        {
+          "name": "update_cart_item",
+          "ok": true
+        }
+      ],
+      "usage": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "fallback": false,
+          "ms": 1443,
+          "input": 4153,
+          "output": 214
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "fallback": false,
+          "ms": 1145,
+          "input": 6746,
+          "output": 100
+        }
+      ]
+    }
+  ]
+}

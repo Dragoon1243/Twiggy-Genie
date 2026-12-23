@@ -16,7 +16,7 @@ import type { EventData } from "@/lib/schema";
 import { api, Mark } from "./common";
 import { DishCard, Food, type Act } from "./store";
 import { Button } from "./ui/button";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 type Message = { role: string; content: string; events: EventData[] };
 type Recognition = {
   lang: string;
@@ -49,6 +49,7 @@ export function Chat({
     [listening, listen] = useState(false),
     [lang, language] = useState("en-IN"),
     [hour, time] = useState(12);
+  const reduceMotion = useReducedMotion();
   const end = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (id)
@@ -124,10 +125,11 @@ export function Chat({
             setCid(packet.cid);
             history.replaceState(null, "", "/chat/" + packet.cid);
           }
+          if (packet.reset || packet.fallback) content = "";
           if (packet.text) content += packet.text;
           if (packet.preview) preview(packet.preview);
           if (packet.event) events.push(packet.event);
-          if (packet.error) warn(packet.error);
+          if (packet.error) warn(content === packet.error ? "" : packet.error);
           setRows([
             ...next,
             { role: "assistant", content, events: [...events] },
@@ -159,7 +161,7 @@ export function Chat({
         {!rows.length ? (
           <motion.section
             className="hello"
-            initial={{ opacity: 0, y: 6 }}
+            initial={reduceMotion ? false : { opacity: 0.94, y: 5 }}
             animate={{ opacity: 1, y: 0 }}
           >
             <Mark size={76} />
@@ -211,6 +213,9 @@ export function Chat({
                   <div key={k}>
                     <details className="trace">
                       <summary>
+                        <span className="trace-arrow" aria-hidden>
+                          ›
+                        </span>
                         {e.ok ? (
                           <Check size={15} />
                         ) : (

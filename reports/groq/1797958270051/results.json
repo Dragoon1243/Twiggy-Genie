@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-22T16:51:17.974Z",
+  "model": "openai/gpt-oss-120b",
+  "origin": "https://twiggy-genie-plum.vercel.app",
+  "results": [
+    {
+      "label": "ordering and confirmation",
+      "pass": false,
+      "error": "INCOMPLETE_CHECK",
+      "tools": [],
+      "usage": []
+    }
+  ]
+}

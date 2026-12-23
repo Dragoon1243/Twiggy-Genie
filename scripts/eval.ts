@@ -1,11 +1,18 @@
 import "./env";
 import {
   copyFileSync,
+  existsSync,
+  readdirSync,
+  renameSync,
   readFileSync,
   statSync,
   writeFileSync,
   mkdirSync,
 } from "node:fs";
+import { createHash } from "node:crypto";
+import { setTimeout as sleep } from "node:timers/promises";
+import { primary, fallback, type ProviderUsage } from "../lib/providers";
+import { breakdown } from "./usage";
 import { retryIds, latestAttempts, type Retest } from "./retest";
 import { performance } from "node:perf_hooks";
 import { eq } from "drizzle-orm";
@@ -29,14 +36,28 @@ import { explicitQuantity, portionDish } from "../lib/request";
 import { restrictions } from "../lib/intent";
 import intents from "../data/twiggy_genie_v1/intents.json";
 const base = process.env.APP_URL ?? "http://localhost:3000";
-const setup = !!(
-  process.env.LLM_API_KEY &&
-  process.env.LLM_MODEL &&
-  process.env.LLM_PROVIDER
-);
+const setup = !!primary();
+const modelName = primary()?.provider + "/" + primary()?.model;
+const backupName = fallback()?.model ?? null;
+const fresh = process.argv.find((x) => x.startsWith("--fresh="))?.slice(8);
+const sourceHash = () => {
+  const hash = createHash("sha256");
+  for (const path of [
+    "scripts/eval.ts",
+    "scripts/usage.ts",
+    ...readdirSync("lib")
+      .filter((f) => f.endsWith(".ts"))
+      .sort()
+      .map((f) => "lib/" + f),
+    "data/twiggy_genie_v1/intents.json",
+  ])
+    hash.update(readFileSync(path));
+  return hash.digest("hex");
+};
 async function scenario(i: (typeof intents)[number]) {
   const start = performance.now();
   const events: EventData[] = [];
+  const providers: ProviderUsage[] = [];
   const checks = {
     diet: false,
     allergen: false,
@@ -86,6 +107,8 @@ async function scenario(i: (typeof intents)[number]) {
     if (!probe) throw Error("Initial state not empty");
     try {
       await runAgent(uid, i.text, undefined, (p) => {
+        if (p.reset) answer = "";
+        if (p.providerUsage) providers.push(p.providerUsage);
         if (p.event) events.push(p.event);
         if (p.preview) preview = p.preview;
         if (p.text) answer += p.text;
@@ -252,6 +275,7 @@ async function scenario(i: (typeof intents)[number]) {
     confirmed,
     ms: Math.round(performance.now() - start),
     usage,
+    providers,
     before,
     after,
     final,
@@ -289,8 +313,7 @@ async function main() {
     : undefined;
   if (
     prior &&
-    (prior.origin !== new URL(base).origin ||
-      prior.model !== process.env.LLM_PROVIDER + "/" + process.env.LLM_MODEL)
+    (prior.origin !== new URL(base).origin || prior.model !== modelName)
   )
     throw Error("Use the same provider, model and server for a retry");
   const ids =
@@ -308,10 +331,52 @@ async function main() {
   const cases = ids ? intents.filter((i) => ids.includes(i.id)) : intents;
   if (ids && (!cases.length || cases.length !== ids.length))
     throw Error("Use unique supplied intent IDs in --only=1,2");
-  const folder = subset ? "reports/reruns/" + Date.now() : "reports";
+  if (
+    fresh !== undefined &&
+    (!/^[a-z0-9][a-z0-9_-]{0,48}$/.test(fresh) || !setup || subset || retry)
+  )
+    throw Error("Use a new run name and a live provider with --fresh=name");
+  const folder = fresh
+    ? "reports/fresh/" + fresh
+    : subset
+      ? "reports/reruns/" + Date.now()
+      : "reports";
+  const checkpoint = fresh
+    ? ".local/fresh-" + fresh + ".json"
+    : ".local/eval-progress.json";
+  const digestAtStart = fresh ? sourceHash() : undefined;
+  const resume = process.argv.includes("--resume");
+  const pace = Number(process.env.EVAL_MIN_INTERVAL_MS ?? 8000);
+  if (fresh && (!Number.isFinite(pace) || pace < 1000 || pace > 180000))
+    throw Error("Invalid pacing interval");
+  if (
+    fresh &&
+    (existsSync(folder + "/eval-results.json") ||
+      (!resume && existsSync(checkpoint)))
+  )
+    throw Error(
+      "Existing independent run. Choose a new name or resume the incomplete one.",
+    );
   mkdirSync(folder, { recursive: true });
-  const checkpoint = ".local/eval-progress.json";
-  if (process.argv.includes("--resume")) {
+  if (fresh && resume) {
+    const saved = JSON.parse(readFileSync(checkpoint, "utf8"));
+    if (
+      saved.origin !== new URL(base).origin ||
+      saved.model !== modelName ||
+      saved.backup !== backupName ||
+      saved.hash !== digestAtStart ||
+      saved.run !== fresh ||
+      !Array.isArray(saved.results) ||
+      saved.results.length > cases.length ||
+      saved.results.some(
+        (r: Result, k: number) =>
+          r.id !== cases[k].id || typeof r.pass !== "boolean",
+      )
+    )
+      throw Error("Checkpoint does not match the independent run");
+    results.push(...saved.results);
+    console.log("Resuming after", results.length, "recorded attempts");
+  } else if (process.argv.includes("--resume")) {
     if (!prior || !retry || !ids)
       throw Error("Resume is for interrupted retries only");
     const saved = JSON.parse(readFileSync(checkpoint, "utf8"));
@@ -333,17 +398,31 @@ async function main() {
     console.log("Resuming after", results.length, "recorded attempts");
   }
   for (const i of cases.slice(results.length)) {
+    if (fresh && results.length) {
+      const last = results.at(-1)!;
+      const blocked = last.providers?.some((p) => p.error === "MODEL_HTTP_429");
+      const usedGroq = last.providers?.some((p) => p.provider === "groq");
+      const delay = blocked
+        ? 65000
+        : usedGroq
+          ? 32000
+          : Math.max(1000, pace - last.ms);
+      await sleep(delay);
+    }
     const result = await scenario(i);
     results.push(result);
     // Checkpoints are excluded from version control and Vercel.
     if (setup) {
       mkdirSync(".local", { recursive: true });
       writeFileSync(
-        checkpoint,
+        checkpoint + ".tmp",
         JSON.stringify(
           {
             origin: new URL(base).origin,
-            model: process.env.LLM_PROVIDER + "/" + process.env.LLM_MODEL,
+            model: modelName,
+            run: fresh,
+            hash: digestAtStart,
+            backup: backupName,
             baseline: prior?.date,
             mode: retry,
             results,
@@ -352,6 +431,7 @@ async function main() {
           2,
         ),
       );
+      renameSync(checkpoint + ".tmp", checkpoint);
     }
     console.log(i.id, result.pass ? "passed" : result.reason, result.ms + "ms");
   }
@@ -414,7 +494,12 @@ function publish(
   const clarification = cases.filter(
     (i) => i.expect.asks_clarifying_question,
   ).length;
+  const providers = results.flatMap((r) => r.providers ?? []);
+  const byProvider = breakdown(providers);
   const metrics = {
+    confirmedOrders: results.filter((r) => r.confirmed).length,
+    providerFailures: providers.filter((p) => p.error).length,
+    providerFallbacks: providers.filter((p) => p.fallback).length,
     scenarios: n,
     completedAgentTurns: completed,
     isolatedMcpProbes: results.filter((r) => r.probe).length,
@@ -442,19 +527,23 @@ function publish(
     inputTokens: input,
     outputTokens: output,
     estimatedUSD:
-      input !== null && output !== null && pi && po
-        ? (input * Number(pi) + output * Number(po)) / 1e6
+      input !== null &&
+      output !== null &&
+      byProvider.length &&
+      byProvider.every((p) => p.estimatedUSD !== null)
+        ? byProvider.reduce((n, p) => n + (p.estimatedUSD ?? 0), 0)
         : null,
   };
   const report = {
     date: new Date().toISOString(),
+    run: fresh,
+    backup: backupName,
+    byProvider,
     origin: new URL(base).origin,
     retries,
     pricingUSDPerMillion:
       setup && pi && po ? { input: Number(pi), output: Number(po) } : null,
-    model: setup
-      ? process.env.LLM_PROVIDER + "/" + process.env.LLM_MODEL
-      : "Provider not configured · preflight only",
+    model: setup ? modelName : "Provider not configured · preflight only",
     metrics,
     results,
   };
@@ -463,7 +552,9 @@ function publish(
   writeFileSync(folder + "/eval-results.json", JSON.stringify(report, null, 2));
   if (dashboard)
     writeFileSync(
-      "public/reports/eval-results.json",
+      fresh
+        ? "public/reports/fresh-" + fresh + ".json"
+        : "public/reports/eval-results.json",
       JSON.stringify(
         {
           ...report,
@@ -524,6 +615,21 @@ function publish(
       "\n\n| Metric | Value |\n|---|---|\n" +
       Object.entries(metrics)
         .map(([k, v]) => "| " + k + " | " + (v ?? "Unavailable") + " |")
+        .join("\n") +
+      "\n\n## Provider usage\n\n| Provider | Attempts | Failures | Fallbacks | Reported input | Reported output | Estimated USD for reported tokens | Incomplete usage |\n|---|---:|---:|---:|---:|---:|---:|---:|\n" +
+      byProvider
+        .map((p) =>
+          [
+            p.key,
+            p.attempts,
+            p.failures,
+            p.fallbacks,
+            p.reportedInputTokens,
+            p.reportedOutputTokens,
+            p.reportedEstimateUSD ?? "Unavailable",
+            p.incompleteUsage,
+          ].join(" | "),
+        )
         .join("\n") +
       "\n",
   );

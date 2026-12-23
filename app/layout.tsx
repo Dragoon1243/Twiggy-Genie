@@ -7,7 +7,14 @@ export const metadata = {
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{const t=localStorage.getItem("twiggy-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}`,
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );

@@ -290,7 +290,13 @@ export function Basket({
                   >
                     <Minus size={14} />
                   </button>
-                  {d.quantity}
+                  <span
+                    key={d.quantity}
+                    className="quantity"
+                    aria-live="polite"
+                  >
+                    {d.quantity}
+                  </span>
                   <button
                     aria-label="Increase"
                     onClick={() => change(d.quantity + 1)}
@@ -338,6 +344,12 @@ export function Basket({
             cart.constraints.budget
               ? "₹" + cart.constraints.budget + " cap"
               : "",
+            cart.constraints.max_spice !== undefined
+              ? "Spice ≤ " + cart.constraints.max_spice
+              : "",
+            cart.constraints.max_price !== undefined
+              ? "≤ ₹" + cart.constraints.max_price + " each"
+              : "",
             cart.constraints.max_eta
               ? cart.constraints.max_eta + " min limit"
               : "",
@@ -377,7 +389,7 @@ export function Purchases({ orders, act }: { orders: Receipt[]; act: Act }) {
           <p>
             {o.cart.items.map((i) => i.quantity + " × " + i.name).join(", ")}
           </p>
-          <b className="green">
+          <b className="green status-step" key={o.status} aria-live="polite">
             <Check size={17} />
             {o.status.replaceAll("_", " ")}
           </b>
