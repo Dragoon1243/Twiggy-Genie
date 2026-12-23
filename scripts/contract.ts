@@ -41,6 +41,41 @@ async function main() {
   const { tools } = await client.listTools();
   assert.deepEqual(tools.map((t) => t.name).sort(), Object.keys(inputs).sort());
   assert(tools.every((t) => t.inputSchema && t.outputSchema));
+  // Check what external clients actually discover, including optionality and
+  // top-level types, rather than accepting an arbitrary object-shaped schema.
+  for (const tool of tools) {
+    const action = tool.name as Action;
+    assert(tool.description?.trim());
+    for (const [kind, wire, source] of [
+      ["input", tool.inputSchema, inputs[action]],
+      ["output", tool.outputSchema!, outputs[action]],
+    ] as const) {
+      const expected = z.toJSONSchema(source, {
+        io: kind,
+        unrepresentable: "any",
+      });
+      const label = action + " " + kind;
+      assert.equal(wire.type, "object", label);
+      assert.deepEqual(
+        Object.keys(wire.properties ?? {}).sort(),
+        Object.keys(source.shape).sort(),
+        label + " fields",
+      );
+      assert.deepEqual(
+        [...(wire.required ?? [])].sort(),
+        [...(expected.required ?? [])].sort(),
+        label + " required",
+      );
+      for (const [key, field] of Object.entries(expected.properties ?? {})) {
+        if (typeof field === "object" && field.type)
+          assert.deepEqual(
+            (wire.properties?.[key] as { type?: unknown })?.type,
+            field.type,
+            label + " " + key,
+          );
+      }
+    }
+  }
   console.log("Discovered", tools.length, "typed tools");
   async function call<T extends Action>(
     name: T,

@@ -51,6 +51,7 @@ type Step =
   | "search"
   | "edit"
   | "preview"
+  | "empty"
   | "repeat";
 function response(step: Step, groq: boolean, id: string) {
   if (typeof step === "number")
@@ -85,19 +86,21 @@ function response(step: Step, groq: boolean, id: string) {
       { error: { code: 503, message: "unavailable", status: "UNAVAILABLE" } },
     ]);
   const name =
-    step === "search"
+    step === "search" || step === "empty"
       ? "search_restaurants"
       : step === "preview"
         ? "preview_order"
         : "add_to_cart";
   const args =
-    step === "search"
-      ? { budget: 300 }
-      : step === "preview"
-        ? {}
-        : step === "invalid"
-          ? { dish_id: "bad", user_id: "fake" }
-          : { dish_id: id, quantity: 1 };
+    step === "empty"
+      ? { min_price: 100000 }
+      : step === "search"
+        ? { budget: 300 }
+        : step === "preview"
+          ? {}
+          : step === "invalid"
+            ? { dish_id: "bad", user_id: "fake" }
+            : { dish_id: id, quantity: 1 };
   const text = "Review the cart.";
   if (!groq)
     return stream([
@@ -143,6 +146,9 @@ function response(step: Step, groq: boolean, id: string) {
 
 const cases: [string, Step[], Step[], number, number, boolean][] = [
   ["primary succeeds", ["answer"], [], 0, 0, false],
+  ["empty search protects exclusions", ["empty", "answer"], [], 0, 0, false],
+  ["empty fallback protects exclusions", [503], ["empty"], 0, 0, false],
+  ["verify named kitchen", ["search", "answer"], [], 0, 0, false],
   ["rate limit", [429], ["answer"], 0, 0, false],
   ["temporary failure", [503], ["answer"], 0, 0, false],
   ["timeout", ["timeout"], ["answer"], 0, 0, false],
@@ -159,11 +165,20 @@ const cases: [string, Step[], Step[], number, number, boolean][] = [
     true,
   ],
   ["after preview", ["search", "edit", "preview", 503], [], 1, 1, false],
+  [
+    "checkout without extra generation",
+    ["search", "edit", "timeout"],
+    [],
+    1,
+    1,
+    false,
+  ],
+  ["backup prepares checkout", [429], ["search", "edit"], 1, 1, false],
   ["partial response", ["broken"], ["answer"], 0, 0, false],
 ];
 test.skipIf(process.env.TEST_AGENT !== "true").each(cases)(
   "provider boundary • %s",
-  async (_, first, second, quantity, previews, failed) => {
+  async (scenario, first, second, quantity, previews, failed) => {
     const uid = await db.transaction((tx) =>
       createUser(
         tx,
@@ -218,12 +233,39 @@ test.skipIf(process.env.TEST_AGENT !== "true").each(cases)(
       );
       const task = runAgent(
         uid,
-        "Order a vegetarian lunch under ₹300",
+        scenario === "verify named kitchen"
+          ? "Order from Lotus Grill 999"
+          : [
+                "after mutation",
+                "fallback tries to repeat edit",
+                "after preview",
+              ].includes(scenario)
+            ? "Add a vegetarian lunch under ₹300"
+            : "Order a vegetarian lunch under ₹300",
         undefined,
         (p) => packets.push(p),
       );
       if (failed) await expect(task).rejects.toThrow();
       else await task;
+      if (scenario === "checkout without extra generation") expect(a).toBe(2);
+      if (scenario === "verify named kitchen") {
+        const lookups = packets.filter(
+          (p) => p.event?.name === "search_restaurants",
+        );
+        expect(lookups).toHaveLength(1);
+        expect(lookups[0].event?.result.count).toBe(0);
+        expect(prompts[0]).not.toContain('"name":"get_menu"');
+      }
+      if (
+        scenario.includes("protects exclusions") ||
+        scenario === "verify named kitchen"
+      ) {
+        const visible = packets.map((p) => p.text).join("");
+        expect(visible).toContain("excluding peanut");
+        expect(visible).toContain("same restrictions");
+        expect(visible).not.toContain("Review the cart");
+        expect(a).toBe(1);
+      }
       expect(b).toBe(second.length);
       expect(packets.filter((p) => p.fallback)).toHaveLength(
         second.length ? 1 : 0,

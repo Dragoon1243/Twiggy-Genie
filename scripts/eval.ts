@@ -343,11 +343,16 @@ async function main() {
       : "reports";
   const checkpoint = fresh
     ? ".local/fresh-" + fresh + ".json"
-    : ".local/eval-progress.json";
+    : subset
+      ? ".local/subset-" + folder.split("/").at(-1) + ".json"
+      : ".local/eval-progress.json";
   const digestAtStart = fresh ? sourceHash() : undefined;
   const resume = process.argv.includes("--resume");
   const pace = Number(process.env.EVAL_MIN_INTERVAL_MS ?? 8000);
-  if (fresh && (!Number.isFinite(pace) || pace < 1000 || pace > 180000))
+  if (
+    (fresh || subset) &&
+    (!Number.isFinite(pace) || pace < 1000 || pace > 180000)
+  )
     throw Error("Invalid pacing interval");
   if (
     fresh &&
@@ -398,7 +403,7 @@ async function main() {
     console.log("Resuming after", results.length, "recorded attempts");
   }
   for (const i of cases.slice(results.length)) {
-    if (fresh && results.length) {
+    if ((fresh || subset) && results.length) {
       const last = results.at(-1)!;
       const blocked = last.providers?.some((p) => p.error === "MODEL_HTTP_429");
       const usedGroq = last.providers?.some((p) => p.provider === "groq");

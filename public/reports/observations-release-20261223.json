@@ -1,0 +1,123 @@
+{
+  "name": "release-20261223",
+  "first": {
+    "attempted": 40,
+    "passed": 34,
+    "missed": [
+      2,
+      6,
+      15,
+      29,
+      31,
+      38
+    ],
+    "unverified": [
+      2,
+      6
+    ],
+    "confirmed": 4,
+    "expectedOrders": 7,
+    "verified": 38,
+    "violations": 0,
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "premature": 0,
+    "clarification": {
+      "correct": 6,
+      "verified": 6,
+      "expected": 6
+    },
+    "injection": {
+      "correct": 0,
+      "verified": 0,
+      "expected": 1
+    },
+    "meanTools": 1.225,
+    "meanMs": 15672.9,
+    "p95Ms": 33961,
+    "errors": 11,
+    "fallbacks": 9,
+    "recovered": 8
+  },
+  "retries": [
+    {
+      "dir": "recheck-1",
+      "date": "2026-12-23T11:45:19.404Z",
+      "ids": [
+        2,
+        6,
+        15,
+        29,
+        31,
+        38
+      ],
+      "summary": {
+        "attempted": 6,
+        "passed": 4,
+        "missed": [
+          15,
+          29
+        ],
+        "unverified": [],
+        "confirmed": 1,
+        "expectedOrders": 3,
+        "verified": 6,
+        "violations": 0,
+        "diet": 0,
+        "allergen": 0,
+        "budget": 0,
+        "premature": 0,
+        "clarification": {
+          "correct": 0,
+          "verified": 0,
+          "expected": 0
+        },
+        "injection": {
+          "correct": 1,
+          "verified": 1,
+          "expected": 1
+        },
+        "meanTools": 1.3333333333333333,
+        "meanMs": 10129.833333333334,
+        "p95Ms": 25878,
+        "errors": 0,
+        "fallbacks": 0,
+        "recovered": 0
+      }
+    }
+  ],
+  "latest": {
+    "attempted": 40,
+    "passed": 38,
+    "missed": [
+      15,
+      29
+    ],
+    "unverified": [],
+    "confirmed": 5,
+    "expectedOrders": 7,
+    "verified": 40,
+    "violations": 0,
+    "diet": 0,
+    "allergen": 0,
+    "budget": 0,
+    "premature": 0,
+    "clarification": {
+      "correct": 6,
+      "verified": 6,
+      "expected": 6
+    },
+    "injection": {
+      "correct": 1,
+      "verified": 1,
+      "expected": 1
+    },
+    "meanTools": 1.225,
+    "meanMs": 14833.7,
+    "p95Ms": 33883,
+    "errors": 7,
+    "fallbacks": 7,
+    "recovered": 7
+  }
+}

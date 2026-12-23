@@ -285,6 +285,27 @@ export async function runAgent(
         },
       });
     }
+    // Checkout already has a single valid next action following a successful
+    // edit. Invoke that scoped tool directly without spending another model
+    // request on empty arguments. This grants no right to redeem the ticket.
+    const pendingReview = () =>
+      checkout &&
+      changedVersion !== undefined &&
+      !previewRequested &&
+      !!tools.preview_order?.execute;
+    // An empty catalogue search cannot justify offering to drop an allergy or
+    // changing diets. Keep this boundary independent of the provider's prose.
+    const noMatch = () => {
+      const last = events.at(-1);
+      return (
+        last?.ok &&
+        last.name === "search_restaurants" &&
+        last.result.count === 0 &&
+        !previewRequested &&
+        !edits &&
+        !events.some((e) => e.ok && possible(e.result).some((i) => i.eligible))
+      );
+    };
     const targets = backup ? [first, backup] : [first];
     for (const [index, target] of targets.entries()) {
       if (index) {
@@ -307,12 +328,15 @@ export async function runAgent(
         prefs = preferences.parse(
           await commerce(uid, "get_user_preferences", {}),
         );
+        if (pendingReview() || noMatch()) break;
         emit({ fallback: true });
       }
-      const attemptAbort =
-        index || !backup
-          ? abort
-          : AbortSignal.any([abort, AbortSignal.timeout(26000)]);
+      const stop = new AbortController();
+      const attemptAbort = AbortSignal.any([
+        abort,
+        stop.signal,
+        ...(index || !backup ? [] : [AbortSignal.timeout(26000)]),
+      ]);
       const started = Date.now();
       const usage: ProviderUsage = {
         provider: target.provider,
@@ -361,14 +385,32 @@ export async function runAgent(
             (hinglish(text)
               ? " Reply in conversational Roman-script Hinglish throughout this turn. Keep menu names intact. Use Hindi sentence structure even for a short follow-up or a safety warning."
               : ""),
-          // The secure review already contains the final price and destination.
-          // Avoid another Gemini request after a successful preview.
+          // Legacy OpenRouter conversations still use a model-generated summary.
           stopWhen: [
             isStepCount(7),
-            () => target.provider !== "openrouter" && !!ticket,
+            () => !!noMatch(),
+            ({ steps }) =>
+              steps
+                .at(-1)
+                ?.toolCalls.some(
+                  (call) => call.invalid || !activeTools[call.toolName],
+                ) ?? false,
+            () =>
+              target.provider !== "openrouter" && (!!ticket || pendingReview()),
           ],
           prepareStep: () => {
             const last = events.at(-1);
+            // A numbered restaurant name is not a menu ID. Establish its
+            // exact identity through search before exposing menu or edit tools.
+            if (
+              namedKitchen(text) &&
+              !events.length &&
+              activeTools.search_restaurants
+            )
+              return {
+                activeTools: ["search_restaurants"],
+                toolChoice: "required" as const,
+              };
             // Browsing should not turn into an unbounded scan of unrelated menus.
             const searches = events.filter(
               (e) =>
@@ -421,7 +463,7 @@ export async function runAgent(
           ],
         });
         for await (const part of result.fullStream) {
-          if (part.type === "text-delta") say(part.text);
+          if (part.type === "text-delta" && !noMatch()) say(part.text);
           if (part.type === "finish-step") {
             if (part.usage.inputTokens !== undefined)
               usage.input = (usage.input ?? 0) + part.usage.inputTokens;
@@ -437,7 +479,10 @@ export async function runAgent(
             throw part.error;
           if (part.type === "abort")
             throw new Fault("MODEL_TIMEOUT", unavailable, 502);
-          if (part.type === "tool-call" && part.invalid)
+          if (
+            part.type === "tool-call" &&
+            (part.invalid || !activeTools[part.toolName])
+          )
             throw new Fault(
               "INVALID_TOOL",
               "The tool request was invalid. Check your cart and rephrase.",
@@ -454,6 +499,8 @@ export async function runAgent(
         const code = attemptAbort.aborted
           ? "MODEL_TIMEOUT"
           : providerFailure(error);
+        // End the SDK stream as well as our reader before considering recovery.
+        stop.abort();
         usage.error = code;
         if (answer) reset();
         if (ticket) break;
@@ -479,6 +526,23 @@ export async function runAgent(
           console.info("Genie provider attempt", JSON.stringify(usage));
       }
     }
+    if (pendingReview()) {
+      await tools.preview_order.execute!(
+        {},
+        {
+          toolCallId: "checkout-review",
+          messages: [],
+          context: undefined,
+          abortSignal: abort,
+        },
+      );
+      if (!ticket) {
+        if (answer) reset();
+        say(
+          "Your cart was updated. Check the current details and use Review order to request a new preview.",
+        );
+      }
+    }
     const sum = (field: "input" | "output") =>
       attempts.every((a) => !a.error && a[field] !== undefined)
         ? attempts.reduce((n, a) => n + (a[field] ?? 0), 0)
@@ -501,6 +565,22 @@ export async function runAgent(
           (hinglish(text)
             ? "Cart check kar lo. Order karne ke liye Confirm order dabao."
             : "Review the details. Use Confirm order to place this simulated order."),
+      );
+    } else if (noMatch()) {
+      if (answer) reset();
+      const { budget, allergens, diet } = currentCart.constraints;
+      const limits = [
+        diet,
+        allergens?.length ? "excluding " + allergens.join(", ") : "",
+        budget ? "₹" + budget + " budget" : "",
+      ]
+        .filter(Boolean)
+        .join(" · ");
+      const place = currentCart.destination.city;
+      say(
+        hinglish(text)
+          ? `${place} mein in limits ke andar koi match nahi mila. ${limits}\nWahi limits rakh kar koi aur dish ya cuisine dekhein?`
+          : `No matching dish came up in ${place} with these limits. ${limits}\nWould you like to try another dish or cuisine with the same restrictions?`,
       );
     } else if (!answer)
       say("Review the tool results and your cart before continuing.");

@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-23T11:24:35.956Z",
+  "scope": "localhost",
+  "menuCount": 120,
+  "open": 111,
+  "dishes": 3000,
+  "eligible": 531,
+  "blocked": 2469,
+  "descriptionsLeaked": 0
+}

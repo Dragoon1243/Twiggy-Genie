@@ -44,7 +44,28 @@ async function main() {
     assert.equal(data.results?.length, 40);
     assert.equal(data.metrics?.isolatedMcpProbes, 40);
     assert.equal(typeof data.metrics?.successRate, "number");
-    console.log("Public pages and live evaluation report verified");
+    const fresh = await get("/reports/fresh-release-20261223.json");
+    assert.equal(fresh.status, 200);
+    const current = await fresh.json();
+    assert.equal(current.origin, origin);
+    assert.equal(current.results.length, 40);
+    assert.equal(current.metrics.isolatedMcpProbes, 40);
+    assert.equal(
+      current.metrics.successRate,
+      current.results.filter((r: { pass: boolean }) => r.pass).length / 40,
+    );
+    const observations = await get(
+      "/reports/observations-release-20261223.json",
+    );
+    assert.equal(observations.status, 200);
+    const recorded = await observations.json();
+    assert.equal(
+      recorded.first.passed,
+      current.results.filter((r: { pass: boolean }) => r.pass).length,
+    );
+    console.log(
+      "Public pages and archived and fresh evaluation reports verified",
+    );
   }
   const profile = {
     diet: "veg",

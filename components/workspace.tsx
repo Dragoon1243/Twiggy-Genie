@@ -247,10 +247,16 @@ export default function Workspace({ page, id }: { page: string; id?: string }) {
     />
   );
   const notice = err && (
-    <button className="notice" role="status" onClick={() => notify("")}>
+    <div className="notice" role="status">
       {err}
-      <X size={16} />
-    </button>
+      <button
+        type="button"
+        aria-label="Dismiss message"
+        onClick={() => notify("")}
+      >
+        <X size={16} />
+      </button>
+    </div>
   );
   return (
     <main className="workspace">
@@ -274,7 +280,7 @@ export default function Workspace({ page, id }: { page: string; id?: string }) {
           </Link>
           <Theme />
           <button
-            aria-label="Open cart"
+            aria-label={`Open cart, ${cart.items.length} items`}
             className="mobcart"
             onClick={() => open("cart")}
           >
