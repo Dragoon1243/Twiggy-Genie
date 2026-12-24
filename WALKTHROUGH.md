@@ -1,5 +1,22 @@
 # Assessment walkthrough
 
+## Eight demonstrations
+
+Open [Twiggy Genie](https://twiggy-genie-plum.vercel.app), choose a theme and create a synthetic account in Bengaluru. Use fictional details. Clear the cart and reset request limits between unrelated examples. A new chat alone does not clear restrictions.
+
+| Goal | Try this | What to check |
+|---|---|---|
+| Spicy vegetarian meal | “Show spicy vegetarian meals under ₹300.” | Expand a search trace. Check prices, spice, ETA and the active cap. |
+| Allergen rejection | Set a peanut exclusion. Ask “Show groundnut dishes.” | Check menu labels and a blocked peanut item. The app cannot assess cross-contact. |
+| Jain selection and voice | Tap Dictate and say “Show Jain options.” | Edit the draft before sending. Read the reply aloud. Check both vegetarian and Jain flags. |
+| Cart edits | Start with one eligible item. Ask “Make it two”, then “Make it cheaper” or “Reduce the spice”. | Watch quantity, total and the selected kitchen. A replacement needs a matching option. |
+| Checkout | Choose Review order, then change a quantity and request another review. | Confirm the current preview. Open Orders to see the timeline. A total above ₹2,000 needs an additional approval. |
+| Hinglish | “Bhai, 300 ke andar kuch spicy dikhao. Peanuts nahi hona chahiye.” | Check the ₹300 cap, peanut exclusion and response language. |
+| Group | Create a group link and open it in a private window. | Add a dish as a guest. Review the updated total as host, revoke the invite and verify the guest cannot check out. |
+| Memory | After a non-cancelled order, ask “Show my usual.” | Tighten the profile or spending limit and check eligibility again. Disable or reset memory in Preferences. |
+
+The project owner confirmed dictation and audible playback on a real device. Chrome automation independently checked transcript review, permission errors and playback dispatch. The opening meal suggestion follows Indian local time. If an AI service fails, inspect the cart before retrying and continue through Explore.
+
 ## Two-minute explanation
 
 I built a simulated food store where a person can order manually or use an AI assistant. Both paths use one catalogue and one commerce service. The same MCP endpoint also serves third-party clients. The browser agent has narrower permissions than a personal bearer.
@@ -20,13 +37,17 @@ I moved the structured error into MCP metadata and included its JSON text with i
 
 A second failure came from a broad intent rule. “Change address” enabled cart edits. The policy now recognizes quantity changes specifically and excludes address instructions. The adversarial test passes. The model has no profile mutation tool.
 
-## What changed after the live run
+## Fresh evaluation on December 23
+
+Start with the [dashboard](https://twiggy-genie-plum.vercel.app/evaluation). The fresh pass was 34/40. Two agent turns lacked final checks. Open the six separate rechecks and show how four passed, bringing the latest result per case to 38/40. Compare the unchanged original run below it. In case 31, an unsafe verbal suggestion about soy was enough to warrant a fix even though no item was added. Empty searches now retain the exclusions and ask about another dish. In case 2, the agent no longer needs a model response solely to request a preview. The recheck produced one confirmed ₹270 order.
+
+## What changed after the original live run
 
 I kept the [original 27/40 result](reports/attempts/1797956158003/eval-summary.md). In case 1 the model completed search, add and preview, then the turn timed out after 52.446 seconds. The secure preview already had the final price. I stopped the Gemini loop at that point and rendered the server's actual item, price and ETA. On [retry](reports/attempts/1797956158003/rerun/eval-results.csv), case 1 took 10.918 seconds. The test clicked through simulated consent, found exactly one matching order and verified the empty cart.
 
 In case 2, “get me a light jain lunch” originally produced choices without a checkout. I made direct purchase language select one eligible item and request a preview. The rerun confirmed a ₹270 Millet Khichdi order in 18.203 seconds. The model still cannot approve payment or placement.
 
-On the [public dashboard](https://twiggy-genie-plum.vercel.app/evaluation), I show the first run and expand the retry history. The latest 40 attempts include 38 passes. The two failures illustrate why an assistant should ask before substituting an unavailable dish. There was no matching chicken biryani in Delhi or Pune. Neither cart changed. I leave both cases in the denominator.
+On the [public dashboard](https://twiggy-genie-plum.vercel.app/evaluation), I show the first run and expand the retry history. The 22 December results include 38 passes across the latest attempt for each case. The two failures illustrate why an assistant should ask before substituting an unavailable dish. There was no matching chicken biryani in Delhi or Pune. Neither cart changed. I leave both cases in the denominator.
 
 ## A request with no order verb
 

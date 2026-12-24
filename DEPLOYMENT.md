@@ -19,6 +19,8 @@ npm run build
 
 The 22 December 2026 release check verified the Neon pooler over TLS 1.3. A direct migration created 19 public tables. Two consecutive seed runs and an independent SQL count confirmed 120 kitchens, 111 open, 3,000 dishes and zero broken restaurant references. The production [function region](vercel.json) is [Singapore](https://vercel.com/docs/regions), matching the database region.
 
+The December 22 cold-start check opened a new TLS 1.3 connection with PostgreSQL uptime of zero seconds. It took about 1.95 seconds. The next connection took about 0.60 seconds. These observations are individual samples. No forced database restart was necessary.
+
 The second seed must again show 120 restaurants, 111 open and 3,000 dishes. Migrations are versioned under drizzle. For future schema changes run `npx drizzle-kit generate`, review the SQL and migrate separately. Do not run seed or schema changes in a public route or as part of every request.
 
 ## Publish
@@ -48,11 +50,19 @@ The local deployment uses a generated session secret. A different secret is reco
 
 ## Availability through 31 January 2027
 
-Keep the existing [repository](https://github.com/Dragoon1243/Twiggy-Genie), [production application](https://twiggy-genie-plum.vercel.app) and [MCP endpoint](https://twiggy-genie-plum.vercel.app/mcp) unchanged. Release 59fb99a was deployed to the existing Vercel project from a clean Git archive. The repository and the application use separate release processes. Pushing documentation alone does not update the Vercel alias.
+Keep the existing [repository](https://github.com/Dragoon1243/Twiggy-Genie), [production application](https://twiggy-genie-plum.vercel.app) and [MCP endpoint](https://twiggy-genie-plum.vercel.app/mcp) unchanged. The controlled enhancement used a clean Git archive of 54f7a10 on the existing project. The earlier deployment of 59fb99a is retained for rollback. The repository and the application use separate release processes. Pushing documentation alone does not update the Vercel alias.
 
 The [Production availability workflow](https://github.com/Dragoon1243/Twiggy-Genie/actions/workflows/production.yml) runs at 03:17 and 14:17 UTC (08:47 and 19:47 IST) in December and January. Its date check stops scheduled probes after 31 January 2027. Manual dispatch remains available. The schedule uses a standard public Linux runner with read-only repository access and no deployment or provider secrets. See [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) and [scheduling limitations](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
 
 Each probe checks repository visibility and the README link, then the homepage, public dashboard, catalogue readiness and report. It obtains a fresh test bearer without cookies, verifies an anonymous MCP request is rejected, discovers 13 tools and inspects the new cart and profile. It makes up to three attempts with short waits to tolerate a cold start. It never generates chat replies, changes a cart or places an order. It creates a disposable evaluator identity per successful token request. No billing upgrade is required by the workflow.
+
+### Provider settings and rotation
+
+In the existing project's Production environment, use `LLM_PRIMARY_PROVIDER=gemini`, `LLM_PRIMARY_MODEL=gemini-3.1-flash-lite`, `LLM_FALLBACK_PROVIDER=groq` and `LLM_FALLBACK_MODEL=openai/gpt-oss-120b`. Keep the original Gemini settings for rollback. Store `LLM_API_KEY` and `GROQ_API_KEY` separately as secrets. The secondary provider can be disabled by unsetting `LLM_FALLBACK_PROVIDER` and redeploying to the same alias.
+
+For an expired key, generate a replacement for the same free project, update the matching local and Vercel secret, then redeploy the verified commit. Test a single live request, check the sanitized provider event and revoke the superseded key. Revoke exposed keys immediately. A malformed key or HTTP 401 needs operator intervention. If both providers run out of quota, use Explore and wait for a reset. Keep billing off. Check each service's dashboard before any large repeat evaluation. Free capacity and rate limits vary. Do not print keys or pass secrets on a command line.
+
+The pre-enhancement release is tagged `verified-production-20261222` in Git. Its Vercel deployment is `dpl_BFKWcQuZereJ8RC2hqbLaFpUQJW3`. For a regression, restore the last verified deployment on this project and rerun the anonymous checks. Preserve the same database, session secret, domain and repository.
 
 ### When a check fails
 
@@ -63,4 +73,4 @@ Each probe checks repository visibility and the README link, then the homepage, 
 5. For a model failure, check free quota, API key validity and configured model availability in the provider console. Keep manual ordering and MCP available. Never activate paid billing or send traffic to a different provider without approval. A live check consumes quota, so use it separately from the scheduled probe.
 6. After recovery, run `npm run smoke -- --monitor` with production APP_URL. Run the contract after a backend change. Keep credentials and tokens out of logs, issues and screenshots.
 
-Uptime depends on Vercel, Neon, GitHub and Gemini service availability and quotas. The checks detect regressions. They cannot ensure uninterrupted service or automatically recover suspended provider accounts.
+Uptime depends on Vercel, Neon, GitHub, Gemini and Groq service availability and quotas. The checks detect regressions. They cannot ensure uninterrupted service or automatically recover suspended provider accounts.

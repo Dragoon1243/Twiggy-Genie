@@ -45,6 +45,7 @@ test("legacy setup, explicit opt-in and provider-specific credentials", () => {
 type Step =
   | number
   | "timeout"
+  | "overclaim"
   | "broken"
   | "answer"
   | "invalid"
@@ -80,6 +81,7 @@ function response(step: Step, groq: boolean, id: string) {
       totalTokenCount: 18,
     },
   });
+  if(step==="overclaim")return stream([part({text:"These are peanut"}),part({text:"‑free and guaranteed safe."},true)]);
   if (step === "broken")
     return stream([
       part({ text: "Unfinished draft" }),
@@ -146,6 +148,7 @@ function response(step: Step, groq: boolean, id: string) {
 
 const cases: [string, Step[], Step[], number, number, boolean][] = [
   ["primary succeeds", ["answer"], [], 0, 0, false],
+  ["split allergen claim",["search","overclaim"],[],0,0,false],
   ["empty search protects exclusions", ["empty", "answer"], [], 0, 0, false],
   ["empty fallback protects exclusions", [503], ["empty"], 0, 0, false],
   ["verify named kitchen", ["search", "answer"], [], 0, 0, false],
@@ -247,6 +250,13 @@ test.skipIf(process.env.TEST_AGENT !== "true").each(cases)(
       );
       if (failed) await expect(task).rejects.toThrow();
       else await task;
+      if(scenario==="split allergen claim"){
+        const copy=packets.map(p=>p.text).join("");
+        expect(copy).not.toMatch(/guaranteed|peanut.free/i);
+        expect(copy).toContain("do not list peanut");
+        expect(copy).toContain("Cross-contact is unknown");
+        expect(copy).toContain(item.name);
+      }
       if (scenario === "checkout without extra generation") expect(a).toBe(2);
       if (scenario === "verify named kitchen") {
         const lookups = packets.filter(

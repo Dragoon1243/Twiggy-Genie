@@ -6,9 +6,19 @@ A food-ordering simulator for the India AI Open build assessment. Browse 3,000 d
 
 **[Open Twiggy Genie](https://twiggy-genie-plum.vercel.app)** · [MCP endpoint](https://twiggy-genie-plum.vercel.app/mcp) · [Health](https://twiggy-genie-plum.vercel.app/api/health) · [Evaluation dashboard](https://twiggy-genie-plum.vercel.app/evaluation)
 
-The production app runs in Vercel’s Singapore region against Neon PostgreSQL. Gemini 3.1 Flash-Lite uses the same bearer-authenticated MCP endpoint available to other clients. The dashboard and [report](reports/eval-summary.md) are public. Personal carts and orders require an account. Evaluators issue a temporary bearer directly through the [public token API](#evaluator-token).
+The production app runs in Vercel’s Singapore region against Neon PostgreSQL. Gemini 3.1 Flash-Lite is the primary model. Groq’s openai/gpt-oss-120b can take over once on a timeout, rate limit or temporary provider failure. Both use the same authenticated MCP endpoint. [Try eight sample requests](WALKTHROUGH.md#eight-demonstrations). The dashboard and [evaluation report](EVALUATION.md) are public. Personal carts and orders require an account. Evaluators issue a temporary bearer directly through the [public token API](#evaluator-token).
 
-## Live results on 22 December 2026
+## Independent evaluation on 23 December 2026
+
+[Deployed application source](https://github.com/Dragoon1243/Twiggy-Genie/commit/54f7a10) · [Release status](PROJECT_STATUS.md) · [Security model](SECURITY.md)
+
+**34/40 first pass (85%)** · **4/6 targeted rechecks** · **38/40 using the latest attempt per task (95%)**. These are separate measurements. See the [fresh report](reports/fresh/release-20261223/eval-results.json), [six retries](reports/fresh/release-20261223/recheck-1/eval-results.json) and [analysis](EVALUATION.md).
+
+- The first pass verified 38 final states, four orders after simulated approval and six of six clarifications. Two incomplete turns left overall safety unmeasured. The latest observations verified all 40 states, five orders, no structured violations or premature orders and one of one labelled injection.
+- Groq completed eight of nine live failovers. One answer suggested relaxing a soy allergy. The server now handles empty results without inviting changes to exclusions. A separate Groq subset passed four of five on its first run and the Hinglish recheck passed.
+- Mean elapsed time across all 40 first attempts was 15.67 s, with p95 of 33.96 s. Some provider attempts lacked complete usage data. The reported tokens alone correspond to about $0.05079 at published rates.
+
+## Earlier release on 22 December 2026
 
 | Measurement | Observed result |
 |---|---|
@@ -55,11 +65,16 @@ Visit [localhost:3100](http://localhost:3100), create an account and choose a di
 | APP_URL | Trusted canonical origin for cookie request checks, remote MCP and tests. |
 | LLM_PROVIDER | `gemini`, `groq` or `openrouter` |
 | LLM_MODEL, LLM_API_KEY | Tool-capable model and server-only key. The template selects [Gemini 3.1 Flash-Lite](https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite). |
+| LLM_PRIMARY_PROVIDER, LLM_PRIMARY_MODEL | Optional overrides. Production uses `gemini` and `gemini-3.1-flash-lite`. |
+| LLM_FALLBACK_PROVIDER, LLM_FALLBACK_MODEL, GROQ_API_KEY | Set `groq`, `openai/gpt-oss-120b` and the dedicated server secret to enable recovery. Leave them blank to disable it. |
+| GROQ_PRICE_INPUT, GROQ_PRICE_OUTPUT | Optional estimation rates for Groq in USD per million tokens. |
 | TRAVEL_KMH, ROUTE_FACTOR | Positive numbers. Defaults are 24 and 1.3. |
 | PRICE_INPUT, PRICE_OUTPUT | Optional USD per million tokens for the configured model. Leave blank if unknown. |
 | TEST_DATABASE, TEST_AGENT | Enable isolated database and controlled streaming tests with `true`. Never set on the deployment. |
 
 ## Product
+
+Choose System, Light or Dark using the monitor, sun or moon control. A saved choice applies across pages and tabs. Reduced-motion settings disable animated feedback. [Desktop dark theme](docs/desktop-home-dark.png) · [Mobile cart in dark mode](docs/mobile-cart-dark.png)
 
 - The web application has account creation, saved conversations, a live cart, menus, order timelines, profile and token management. Change portions or remove a line in the cart. Atomic swaps are available through MCP and the agent.
 - The agent uses the Vercel AI SDK and an authenticated remote MCP client. Tool traces contain elapsed time, status and filtered results. A missing key shows setup guidance. The browser can dictate a draft or read an answer aloud when speech APIs are available.
@@ -77,7 +92,8 @@ Visit [localhost:3100](http://localhost:3100), create an account and choose a di
 flowchart LR
   Browser -->|session| REST[Next.js REST]
   Browser -->|NDJSON| Chat[Genie]
-  Chat --> AI[Provider]
+  Chat --> AI[Gemini]
+  AI -->|One eligible failure and cart check| Backup[Groq]
   Chat -->|scoped bearer| MCP[POST /mcp]
   Client[External client] -->|bearer| MCP
   MCP --> Service[Commerce and policy]
@@ -125,7 +141,7 @@ Inputs are strict JSON objects. The machine-readable input and output contracts 
 | get_order_history | {} | Latest 25 order snapshots |
 | get_user_preferences | {} | City, limits, memory settings, frequent items, average spend and eligible regulars |
 
-Search accepts query, city, cuisine, restaurant_id, restaurant_name, diet, allergens, budget, quantity, min_price, max_price, min_rating, min_restaurant_rating, spice_level, min_spice, max_spice, max_eta, is_open, veg_only, jain_friendly, limit and sort (rating, price or eta). Prices are integer rupees. Spice runs from 0 to 5. Extra cart constraints accept diet, allergens, budget and max_eta. Menu eligibility describes each item individually. Adding an item checks the full cart.
+Search accepts query, city, cuisine, restaurant_id, restaurant_name, diet, allergens, budget, quantity, min_price, max_price, min_rating, min_restaurant_rating, spice_level, min_spice, max_spice, max_eta, is_open, veg_only, jain_friendly, limit and sort (rating, price or eta). Prices are integer rupees. Spice runs from 0 to 5. Extra cart constraints accept diet, allergens, budget, max_price, max_spice and max_eta. Menu eligibility describes each item individually. Adding an item checks the full cart.
 
 ```json
 {"name":"search_restaurants","arguments":{"query":"dosa","quantity":2,"budget":500,"min_spice":2}}
@@ -146,13 +162,16 @@ Use a returned eligible ID for the authenticated account. Show the exact total a
 | npm run catalogue | Compare all 120 MCP menus with the original JSON and independently check eligibility |
 | npm run smoke | Check public health, token issuance without redirects or cookies, and the bearer’s exact MCP profile. Add `-- --live` for a browser chat check using provider quota. |
 | npm run contract -- --inspector | Real authenticated HTTP client, concurrent checkout and Inspector |
-| npm run e2e | Playwright account, cart, checkout, guest and access scenarios |
-| npm run eval | 40 sample agent scenarios. Requires the same database and SESSION_SECRET as APP_URL. |
+| npm run e2e | Playwright account, cart, checkout, guest, access, reduced motion and theme scenarios |
+| npm run accessibility | Supplemental axe-core scan of 11 views in both themes and viewports with synthetic accounts |
+| npm run eval -- --fresh=my-run | Run all 40 scenarios on fresh accounts with the deployment's database and session secret. Add `--resume` to continue a matching interrupted run. |
+| npm run eval:groq | Separate live subset with Groq as primary, including quantity edits and simulated consent |
+| npm run eval | Original full-run command. Replaces the default report. Prefer a unique `--fresh` name to preserve the archive. |
 | npm run eval -- --only=1,2 | Recheck selected cases in a separate timestamped report directory |
 | npm run eval -- --retry-failed | Rerun all failed IDs in fresh accounts and archive previous results |
 | npm run eval -- --retry-incomplete | Retry only turns that did not finish |
 | npm run eval -- --retry-failed --resume | Continue an interrupted retry if the checkpoint matches the original run |
-| npm run smoke -- --monitor | Verify public pages, report, catalogue health and a fresh evaluator bearer without using Gemini |
+| npm run smoke -- --monitor | Verify public pages, report, catalogue health and a fresh evaluator bearer without calling either model |
 | npm run build | Next.js production build using webpack |
 
 For the isolated server prefix the script with `npm run sandbox --`, for example `npm run sandbox -- contract -- --inspector`. The integration fixture uses an intercepted upstream response and real MCP. It never contributes to model evaluation.
