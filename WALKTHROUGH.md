@@ -61,6 +61,7 @@ For the local demonstration I also interrupted the order stream. Both desktop an
 - [ ] Open Explore and compare menu prices, allergen flags and unavailable controls.
 - [ ] Ask for something spicy under ₹300. Expand the trace and read the actual tool name, timing and result.
 - [ ] Ask “Bhai, 300 ke andar kuch spicy dikhao. Peanuts nahi hona chahiye.” Show the server’s ₹300 cap, the menu labels and the editable cart.
+- [ ] Use Read aloud on the response. Explain that an omitted menu label cannot establish absence and that cross-contact is unknown. Dictate a second request, inspect the draft and clear it without sending.
 - [ ] Increase a quantity. Show that a budget conflict leaves the existing cart unchanged.
 - [ ] Open a group link in a private browser. Contribute an eligible item and revoke the link as host.
 - [ ] Review the full cart total and estimated arrival. Confirm, show the persisted timeline and cancel before preparation.

@@ -43,6 +43,10 @@ On the local production build, the contract exercised 13 tools, including concur
 
 The time-of-day suggestions use Asia/Kolkata. Voice recognition fills an editable text draft. Hinglish uses a combination of explicit patterns and model instructions. Natural language coverage is incomplete. A dedicated authorization model for guest identities and a formal semantic evaluation would be appropriate before a real commerce rollout.
 
+## Menu labels and speech
+
+The [agent](lib/agent.ts) buffers responses for active allergen exclusions and catalogue lookups. For other replies it checks text at sentence boundaries. A flagged claim yields a qualified list drawn from eligible results or a notice explaining that omissions in the menu cannot establish absence. The same [wording rules](lib/allergy-language.ts) run on historical assistant messages before the [chat](components/chat.tsx) displays them or sends their text to speech synthesis. These checks cover common phrasing and cannot determine what happened in a kitchen.
+
 ## Provider recovery
 
 The [provider adapter](lib/providers.ts) prefers Gemini 3.1 Flash-Lite. The backup requires a dedicated Groq key and two explicit fallback settings. Both adapters use the same account, conversation and scoped MCP connection. The SDK does no internal retries. With a backup configured, Gemini has up to 26 seconds. A network interruption, timeout, HTTP 408, 429 or 5xx permits one switch using the remaining time. Invalid credentials, malformed calls, policy rejections and user cancellation cannot trigger a second provider.

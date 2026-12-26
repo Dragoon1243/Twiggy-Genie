@@ -8,9 +8,13 @@ A food-ordering simulator for the India AI Open build assessment. Browse 3,000 d
 
 The production app runs in Vercel’s Singapore region against Neon PostgreSQL. Gemini 3.1 Flash-Lite is the primary model. Groq’s openai/gpt-oss-120b can take over once on a timeout, rate limit or temporary provider failure. Both use the same authenticated MCP endpoint. [Try eight sample requests](WALKTHROUGH.md#eight-demonstrations). The dashboard and [evaluation report](EVALUATION.md) are public. Personal carts and orders require an account. Evaluators issue a temporary bearer directly through the [public token API](#evaluator-token).
 
-## Independent evaluation on 23 December 2026
+## Verified release on 26 December 2026
 
-[Deployed application source](https://github.com/Dragoon1243/Twiggy-Genie/commit/54f7a10) · [Release status](PROJECT_STATUS.md) · [Security model](SECURITY.md)
+[Deployed application source](https://github.com/Dragoon1243/Twiggy-Genie/commit/25b3742) · [Release status](PROJECT_STATUS.md) · [Security model](SECURITY.md)
+
+The [live search](docs/production-chat.png) kept a ₹300 cap and explained the limits of menu labels. An unlisted allergen may still be present. Cross-contact is unknown. Chat checks common misleading claims in provider replies and saved messages before display and playback.
+
+## Independent evaluation on 23 December 2026
 
 **34/40 first pass (85%)** · **4/6 targeted rechecks** · **38/40 using the latest attempt per task (95%)**. These are separate measurements. See the [fresh report](reports/fresh/release-20261223/eval-results.json), [six retries](reports/fresh/release-20261223/recheck-1/eval-results.json) and [analysis](EVALUATION.md).
 
@@ -176,4 +180,4 @@ Use a returned eligible ID for the authenticated account. Show the exact total a
 
 For the isolated server prefix the script with `npm run sandbox --`, for example `npm run sandbox -- contract -- --inspector`. The integration fixture uses an intercepted upstream response and real MCP. It never contributes to model evaluation.
 
-On 22 December 2026 lint, type checking, the production build, 37 Vitest cases and ten Playwright runs passed. The browser suite also passed against the production domain at 1440 × 940 and 390 × 844. Inspector discovered the tools and called `view_cart`. The browser suite checks recovery after disconnect, permission denial, editable dictation and reading aloud with simulated speech APIs. The [catalogue sweep](reports/catalogue-check.json) verified all 3,000 dish IDs, attributes and menu eligibility decisions under six test profiles. The remote evaluator and MCP contract passed with fresh accounts. See the [live evaluation report](reports/eval-summary.md) for the measured Gemini results. See [evaluation methodology](EVALUATION.md), [walkthrough](WALKTHROUGH.md), [evidence matrix](SCORING.md) and [project status](PROJECT_STATUS.md). Physical microphone and speaker behavior and third-party clients beyond the SDK and Inspector remain unverified.
+On 26 December 2026 [release CI](https://github.com/Dragoon1243/Twiggy-Genie/actions/runs/51942955722), lint, type checking, a telemetry-disabled production build and 70 Vitest cases passed. Axe found no violations across 44 sampled combinations locally and 44 in production. All 14 browser runs passed locally and all 14 passed on production at 1440 × 940 and 390 × 844. Inspector discovered the tools and called `view_cart`. The browser suite checks recovery after disconnect, permission denial, editable dictation and reading aloud with simulated speech APIs. The [catalogue sweep](reports/catalogue-check.json) verified all 3,000 dish IDs, attributes and menu eligibility decisions under six test profiles. The remote evaluator and MCP contract passed with fresh accounts. See the [live evaluation report](reports/eval-summary.md) for the measured Gemini results. See [evaluation methodology](EVALUATION.md), [walkthrough](WALKTHROUGH.md), [evidence matrix](SCORING.md) and [project status](PROJECT_STATUS.md). The project owner confirmed dictation and audible playback on a real device. Third-party clients beyond the SDK and Inspector remain unverified.

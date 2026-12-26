@@ -1,5 +1,9 @@
 # Evaluation
 
+## Scope of the release checks
+
+The 26 December release preserves the 23 December dataset, first pass and six separate retries. The latest-per-case result of 38/40 combines attempts. The [provider tests](tests/failover.test.ts) use simulated streams to check allergy wording and recovery. The [browser tests](tests/browser/resilience.spec.ts) cover saved replies and speech playback. These checks contribute no benchmark points and replace no recorded turns.
+
 ## Independent run on 23 December 2026
 
 **34 of 40 passed on the first attempt (85%).** The trusted runner used [application code 1cbfcc1](https://github.com/Dragoon1243/Twiggy-Genie/commit/1cbfcc1), Gemini 3.1 Flash-Lite, an optional Groq backup, 40 isolated profiles and the production MCP endpoint. It checkpointed after each attempt and preserved the earlier run. Six failures were rechecked on the revised agent with new profiles. The six rechecks are the only benchmark cases rerun after those fixes.

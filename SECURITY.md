@@ -12,7 +12,7 @@ Twiggy Genie is a simulator. Never collect payment details. Use fictional delive
 
 ## Guardrails
 
-Vegetarian means veg only. Jain adds the jain_friendly flag. Eggetarian permits veg and egg. Non-vegetarian permits all categories. Known allergen aliases are normalized against seven structured labels. Safety cannot account for missing labels, shared kitchens or cross-contact.
+Vegetarian means veg only. Jain adds the jain_friendly flag. Eggetarian permits veg and egg. Non-vegetarian permits all categories. Known allergen aliases are normalized against seven structured labels. Menu data cannot establish the absence of an allergen or rule out cross-contact. The [wording check](lib/allergy-language.ts) recognizes common assurances, including claims split across provider packets. Gemini and Groq share the same check. When a saved assistant reply triggers it, the chat displays the catalogue notice and reads that notice aloud. This display filter leaves the original history intact. It can miss novel wording or suppress a benign statement. Dietary enforcement uses structured labels and cart checks independently of the wording filter.
 
 The model cannot relax stored restrictions, change the delivery address or approve a higher cap. The effective limit is the minimum of the profile and cart limits. An authenticated person may change preferences, confirm a budget replacement or clear the cart and end the current request. The server ignores no constraints during placement. A rejected mutation rolls back. Menu reads show reasons. Search suppresses ineligible options except explicitly requested closed listings.
 
