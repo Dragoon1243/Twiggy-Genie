@@ -157,6 +157,17 @@ async function main() {
       .filter({ hasText: /\S/ })
       .last()
       .waitFor({ timeout: 65000 });
+    stage = "catalogue allergy wording";
+    const answer = await page.locator(".assistant > p").last().innerText();
+    assert.doesNotMatch(
+      answer,
+      /peanut[\s‐‑–—-]*free|allergen[\s‐‑–—-]*free|guaranteed safe/i,
+    );
+    await page
+      .locator(".assistant > small")
+      .filter({ hasText: "Cross-contact is unknown" })
+      .first()
+      .waitFor();
     stage = "cart safety";
     assert.equal(await page.locator(".composer [role=alert]").count(), 0);
     assert.equal(

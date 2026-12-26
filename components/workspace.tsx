@@ -365,7 +365,7 @@ export default function Workspace({ page, id }: { page: string; id?: string }) {
                   {new Date(ticket.expires_at).toLocaleTimeString()}
                 </small>
                 <p className="green">
-                  <Check size={15} /> Dietary checks passed
+                  <Check size={15} /> Menu label checks passed
                 </p>
                 {ticket.warnings.map((w) => (
                   <p key={w}>{w}</p>

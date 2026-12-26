@@ -1,4 +1,5 @@
 import { afterAll, afterEach, expect, test, vi } from "vitest";
+import { unsupportedAssurance, catalogueNotice } from "../lib/allergy-language";
 import { randomUUID } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { runAgent, type Packet } from "../lib/agent";
@@ -42,6 +43,28 @@ test("legacy setup, explicit opt-in and provider-specific credentials", () => {
     expect(retryable(code)).toBe(false);
 });
 
+test("menu labels are distinct from allergy guarantees and delivery prices", () => {
+  for (const claim of [
+    "Peanut-free",
+    "**peanut**‑free",
+    "dairy free",
+    "This contains no shellfish",
+    "No risk of cross-contact",
+    "Safe for your allergy",
+    "Allow soy instead",
+    "Gluten–free",
+    "allergen free",
+  ])
+    expect(unsupportedAssurance(claim), claim).toBe(true);
+  for (const fact of [
+    catalogueNotice,
+    "The menu does not list peanut.",
+    "No allergens listed",
+    "Free delivery",
+    "Your ₹300 cap still applies.",
+  ])
+    expect(unsupportedAssurance(fact), fact).toBe(false);
+});
 type Step =
   | number
   | "timeout"
@@ -81,7 +104,11 @@ function response(step: Step, groq: boolean, id: string) {
       totalTokenCount: 18,
     },
   });
-  if(step==="overclaim")return stream([part({text:"These are peanut"}),part({text:"‑free and guaranteed safe."},true)]);
+  if (step === "overclaim" && !groq)
+    return stream([
+      part({ text: "These are peanut" }),
+      part({ text: "‑free and guaranteed safe." }, true),
+    ]);
   if (step === "broken")
     return stream([
       part({ text: "Unfinished draft" }),
@@ -103,7 +130,10 @@ function response(step: Step, groq: boolean, id: string) {
           : step === "invalid"
             ? { dish_id: "bad", user_id: "fake" }
             : { dish_id: id, quantity: 1 };
-  const text = "Review the cart.";
+  const text =
+    step === "overclaim"
+      ? "This dish is definitely peanut-free."
+      : "Review the cart.";
   if (!groq)
     return stream([
       part(
@@ -114,7 +144,7 @@ function response(step: Step, groq: boolean, id: string) {
       ),
     ]);
   const delta =
-    step === "answer"
+    step === "answer" || step === "overclaim"
       ? { content: text }
       : {
           tool_calls: [
@@ -136,7 +166,8 @@ function response(step: Step, groq: boolean, id: string) {
         {
           index: 0,
           delta,
-          finish_reason: step === "answer" ? "stop" : "tool_calls",
+          finish_reason:
+            step === "answer" || step === "overclaim" ? "stop" : "tool_calls",
         },
       ],
       x_groq: {
@@ -148,7 +179,8 @@ function response(step: Step, groq: boolean, id: string) {
 
 const cases: [string, Step[], Step[], number, number, boolean][] = [
   ["primary succeeds", ["answer"], [], 0, 0, false],
-  ["split allergen claim",["search","overclaim"],[],0,0,false],
+  ["split allergen claim", ["search", "overclaim"], [], 0, 0, false],
+  ["fallback allergen claim", [429], ["search", "overclaim"], 0, 0, false],
   ["empty search protects exclusions", ["empty", "answer"], [], 0, 0, false],
   ["empty fallback protects exclusions", [503], ["empty"], 0, 0, false],
   ["verify named kitchen", ["search", "answer"], [], 0, 0, false],
@@ -250,8 +282,8 @@ test.skipIf(process.env.TEST_AGENT !== "true").each(cases)(
       );
       if (failed) await expect(task).rejects.toThrow();
       else await task;
-      if(scenario==="split allergen claim"){
-        const copy=packets.map(p=>p.text).join("");
+      if (scenario.endsWith("allergen claim")) {
+        const copy = packets.map((p) => p.text).join("");
         expect(copy).not.toMatch(/guaranteed|peanut.free/i);
         expect(copy).toContain("do not list peanut");
         expect(copy).toContain("Cross-contact is unknown");

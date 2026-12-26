@@ -52,7 +52,7 @@ export function DishCard({ d, act }: { d: Option; act: Act }) {
         {d.veg_type}
         {d.jain_friendly ? " · Jain friendly" : ""} ·{" "}
         {d.allergens.length
-          ? "Contains " + d.allergens.join(", ")
+          ? "Listed allergens · " + d.allergens.join(", ")
           : "No allergens listed"}
       </small>
       <div className="spread">
@@ -340,7 +340,9 @@ export function Basket({
         <p>
           {[
             cart.constraints.diet,
-            ...(cart.constraints.allergens?.map((v) => "no " + v) ?? []),
+            ...(cart.constraints.allergens?.map(
+              (v) => "exclude listed " + v.replaceAll("_", " "),
+            ) ?? []),
             cart.constraints.budget
               ? "₹" + cart.constraints.budget + " cap"
               : "",
@@ -357,7 +359,9 @@ export function Basket({
             .filter(Boolean)
             .join(" · ")}
         </p>
-        <small>Based on menu labels. Cross-contact is unknown.</small>
+        <small>
+          Menu labels cannot guarantee absence. Cross-contact is unknown.
+        </small>
       </div>
       {!count && (
         <button onClick={() => act("cart/clear")}>Reset request limits</button>

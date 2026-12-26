@@ -1,3 +1,4 @@
+import { catalogueNotice, unsupportedAssurance } from "@/lib/allergy-language";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -54,7 +55,15 @@ export function Chat({
   useEffect(() => {
     if (id)
       api<Message[]>("chats?id=" + id)
-        .then(setRows)
+        .then((messages) =>
+          setRows(
+            messages.map((m) =>
+              m.role === "assistant" && unsupportedAssurance(m.content)
+                ? { ...m, content: catalogueNotice }
+                : m,
+            ),
+          ),
+        )
         .catch((e) => warn(e.message));
     time(
       Number(
@@ -274,12 +283,7 @@ export function Chat({
                     (e) =>
                       e.ok &&
                       ["search_restaurants", "get_menu"].includes(e.name),
-                  ) && (
-                    <small>
-                      Matches use listed allergens only. Cross-contact is
-                      unknown.
-                    </small>
-                  )}
+                  ) && <small>{catalogueNotice}</small>}
                 {m.role === "assistant" && m.content && (
                   <button
                     aria-label="Read aloud"

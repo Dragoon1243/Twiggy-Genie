@@ -137,7 +137,12 @@ test("speech fallback, transcript review and polling after a dropped stream", as
   // Capture dispatch to Web Speech without playing audio on the host.
   const content = "Review your cart before checkout.";
   await page.route("**/api/chats?id=*", (route) =>
-    route.fulfill({ json: [{ role: "assistant", content }] }),
+    route.fulfill({
+      json: [
+        { role: "assistant", content },
+        { role: "assistant", content: "These options are peanut-free." },
+      ],
+    }),
   );
   await page.goto("/chat/" + randomUUID());
   await page.getByLabel("Voice language").selectOption("hi-IN");
@@ -146,7 +151,20 @@ test("speech fallback, transcript review and polling after a dropped stream", as
       document.body.dataset.readAloud = utterance.lang + "|" + utterance.text;
     };
   });
-  await page.getByRole("button", { name: "Read aloud" }).click();
+  const speech = page.getByRole("button", { name: "Read aloud" });
+  await expect(page.locator(".assistant")).toHaveCount(2);
+  await expect(page.locator(".assistant").last()).not.toContainText(
+    "peanut-free",
+  );
+  await expect(page.locator(".assistant").last()).toContainText(
+    "Cross-contact is unknown",
+  );
+  await speech.last().click();
+  await expect(page.locator("body")).toHaveAttribute(
+    "data-read-aloud",
+    /cannot confirm that an allergen is absent/,
+  );
+  await speech.first().click();
   await expect(page.locator("body")).toHaveAttribute(
     "data-read-aloud",
     "hi-IN|" + content,
